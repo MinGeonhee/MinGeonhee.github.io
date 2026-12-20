@@ -1690,7 +1690,7 @@ const PROJECTS = [
       {
         "name": "SpriteSheet 리소스 구조",
         "desc": "프레임 번호로 텍스처의 어느 영역을 어디에 그릴지 알려 주는 표입니다. 캐릭터가 늘어도 프레임 표와 텍스처는 하나이고, 같은 시트를 캐릭터마다 다른 기준점으로 그릴 수 있습니다.",
-        "media": "",
+        "media": "assets/dnf/character-class-diagram.png",
         "notion": "https://conscious-sun-4a1.notion.site/43a2ae810b6681c798acf6e66044b5f6",
         "points": [
           "처음에는 객체마다 피벗을 다르게 가지려고 컴포넌트로 제작",
@@ -3183,6 +3183,9 @@ const SKILLS = [
   }
 ];
 
+// 던파 모작의 엔진 기술은 프로젝트 설명을 그대로 가져와 엔진 시스템 맨 뒤에 추가
+SKILLS.splice(SKILLS.findIndex(s => s.cat !== '엔진 시스템'), 0,
+  ...PROJECTS.find(p => p.id === 'dnf').tech.map(it => ({name:it.name, cat:'엔진 시스템', project:'dnf', desc:it.desc, media:it.media})));
 // 클라이언트 콘텐츠도 기술 목록에 추가 (맞짱, 마피아 서버는 기술 목록에서 제외)
 PROJECTS.forEach(p => {
   if(p.id === 'msw' || p.id === 'mafia') return;
