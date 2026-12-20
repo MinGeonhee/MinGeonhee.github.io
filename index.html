@@ -3511,6 +3511,7 @@ const ROAD_ART = {"pal":{"K":"#18202E","k":"#3A4A63","W":"#FFFFFF","G":"#3CC47C"
     F = {x:fx(.5), y:y + 270};
     F2 = {x:F.x, y:F.y + 150};
     road.style.height = (F.y + 250) + 'px';
+    road.style.visibility = shown ? '' : 'hidden';   // 배치 전 카드가 겹쳐 보이지 않게
     if(!shown) return;   // 구역이 가까워지기 전에는 높이만 잡아 둠
     const d = curve([S, ...pts, F]);
     paths.forEach(p => p.setAttribute('d', d));
