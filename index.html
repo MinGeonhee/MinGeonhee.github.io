@@ -187,15 +187,31 @@ html.lock .dots{visibility:hidden}
 /* 이력: 몬스터, 그리드 위에서도 읽히도록 판을 깔고, 걸어온 길을 도트 길로 표시 */
 #history > .wrap{width:calc(100% - 32px);max-width:1136px;background:color-mix(in srgb,var(--soft) 94%,transparent);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:40px clamp(20px,4vw,48px)}
 /* 프로필 보유 기술: 분류 탭 + 태그 */
-.hero-stack{margin:20px 0 0}
-.stack-tabs{display:flex;flex-wrap:wrap;gap:3px}
-.stack-tabs button{padding:3px 7px;font-family:var(--pixel);font-size:12px;color:var(--sub);background:transparent;border:2px solid var(--line);cursor:pointer}
-.stack-tabs button:hover{border-color:var(--sub);color:var(--ink)}
-.stack-tabs button[aria-selected="true"]{color:#fff;background:var(--ink);border-color:var(--ink)}
-.stack-tabs .n{margin-left:4px;opacity:.6}
-.stack-chips{display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;min-height:68px;margin:10px 0 0;padding:0;list-style:none}
-.hero-stack{position:relative}
-.stack-hint{align-self:center;font-family:var(--pixel);font-size:12px;color:var(--sub)}
+#career.snap{padding:28px 0}
+#career .sec-head{margin-bottom:18px;flex-wrap:wrap;gap:4px 14px}
+.career{position:relative;background:#fff;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.career-row + .career-row{border-top:2px solid var(--line)}
+.career-row summary{display:grid;grid-template-columns:170px 1fr auto;gap:16px;align-items:center;padding:12px 18px;cursor:pointer;list-style:none}
+.career-row summary::-webkit-details-marker{display:none}
+.career-row summary::after{content:"▼";font-size:11px;color:var(--sub)}
+.career-row[open] summary::after{content:"▲"}
+.career-row summary:hover,.career-row[open] summary{background:#FFF4D2}
+.career-row summary b{font-family:var(--pixel);font-size:16px}
+.career-row summary span{font-size:15px;color:var(--sub)}
+.career-body{padding:14px 18px 18px 204px}
+.career-body p{margin:0 0 6px;font-size:15px}
+.career-links{display:flex;flex-wrap:wrap;gap:4px 14px;margin:12px 0 14px;font-size:14px}
+.career-links b{color:var(--accent)}
+.career-links a{text-underline-offset:3px;text-decoration-color:var(--fill)}
+.career-links a:hover{background:#FFE9A8}
+.career .stack-chips{gap:5px}
+.career .stack-chips button{padding:1px 8px}
+@media (max-width:700px){
+  .career-row summary{grid-template-columns:1fr auto;gap:2px 12px}
+  .career-row summary span{grid-row:2;font-size:14px}
+  .career-body{padding:12px 18px 16px}
+}
+.stack-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
 .stack-chips button{padding:3px 10px;font-family:var(--pixel);font-size:13px;background:#fff;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);cursor:pointer}
 .stack-chips button:hover{background:#FFF3C4}
 .stack-chips button[aria-expanded="true"]{background:var(--hint);transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
@@ -619,6 +635,39 @@ img[src^="assets/dnf/"]{object-fit:contain !important;background:#fff !important
   .detail .item{grid-template-columns:1fr}
 }
 </style>
+<style id="theme-yellow">
+/* 노랑 테마: 짙은 갈색 + 흰 바탕, 노랑은 포인트에만 */
+:root{
+  --bg:#FFFFFF; --soft:#F8F5EF; --ink:#2B211C; --sub:#6A5C50; --line:#DED8CE;
+  --accent:#8A5800; --hint:#FFC220; --fill:#FFB91D;
+}
+.top{background:color-mix(in srgb,#fff 92%,transparent);border-bottom:2px solid var(--ink)}
+.top .brand{align-self:stretch;display:flex;align-items:center;padding:0 22px;background:var(--ink);color:var(--hint)}
+.top nav{color:var(--ink);font-weight:600}
+.top nav a:hover{text-decoration:underline;text-decoration-color:var(--fill);text-decoration-thickness:3px;text-underline-offset:6px}
+.hero-main{background:color-mix(in srgb,#fff 95%,transparent)}
+.hero h1 .nm{display:inline-block;margin-top:.12em;padding:0 .22em;background:var(--ink);color:var(--hint)}
+.motto{border-left:6px solid var(--fill)}
+.hero-links .btn:first-child{background:var(--fill)}
+.stack-chips button:hover{background:#FFE9A8}
+.sec-head h2{padding:0 .15em;background:linear-gradient(transparent 68%,var(--hint) 68% 92%,transparent 92%)}
+.stack-title{display:inline-block;padding:0 .15em;background:linear-gradient(transparent 68%,var(--hint) 68% 92%,transparent 92%)}
+.sb-score strong{color:var(--hint)}
+.awning{background:repeating-linear-gradient(90deg,var(--fill) 0 32px,#fff 32px 64px)}
+.awning::after{background:repeating-linear-gradient(90deg,transparent 0 6px,var(--fill) 6px 26px,transparent 26px 64px)}
+.shop-tabs button[aria-selected="true"]{color:var(--hint)}
+.shop-row[aria-selected="true"]{background:#FFF4D2}
+.tag.engine{background:#FFE9A8;color:#6B4400}
+.tab::after{background:var(--fill);height:5px}
+.dots a.on::after{background:var(--fill);box-shadow:0 0 0 2px var(--ink)}
+.d-git:hover{background:var(--fill);border-color:var(--ink);color:var(--ink)}
+.item-intent{border-left-color:var(--fill)}
+.shop,#projShop .shop,#skillShop .shop{background:#F6F3EC}
+.shop-row,.shop-tabs button,.pv-stats div{border-color:#DED8CE}
+.shop-row[aria-selected="true"],.shop-tabs button[aria-selected="true"]{border-color:var(--ink)}
+.item-media,.card-media,.ph{background-color:#EAE5DB}
+::selection{background:var(--hint);color:var(--ink)}
+</style>
 </head>
 <body>
 
@@ -627,6 +676,7 @@ img[src^="assets/dnf/"]{object-fit:contain !important;background:#fff !important
     <a class="brand" href="#profile">민건희</a>
     <nav>
       <a href="#profile" class="hide-sm">프로필</a>
+      <a href="#career" class="hide-sm">직무 경험</a>
       <a href="#projects">프로젝트</a>
       <a href="#skills" class="hide-sm">기술</a>
       <a href="#history">이력</a>
@@ -641,12 +691,8 @@ img[src^="assets/dnf/"]{object-fit:contain !important;background:#fff !important
   <section class="snap" id="profile">
   <div class="wrap hero">
     <div class="hero-main">
-    <h1><span class="hello">안녕하세요,</span>게임 클라이언트 개발자<br>민건희입니다.</h1>
+    <h1><span class="hello">안녕하세요,</span>게임 클라이언트 개발자<br><span class="nm">민건희입니다.</span></h1>
     <p class="motto">보기 좋은 코드가 먹기도 좋다<br>꺼진 코드도 다시 보자<br>아니 땐 코드에 버그 날까</p>
-    <div class="hero-stack">
-      <div class="stack-tabs" role="tablist" aria-label="보유 기술" id="stackTabs"></div>
-      <ul class="stack-chips" id="stackChips" role="tabpanel"></ul>
-    </div>
     <div class="hero-links">
       <a class="btn" href="#projects">프로젝트 보기</a>
       <a class="btn" href="https://github.com/MinGeonhee" target="_blank" rel="noopener">GitHub</a>
@@ -668,6 +714,13 @@ img[src^="assets/dnf/"]{object-fit:contain !important;background:#fff !important
       <button class="sb-reset" id="sbReset" type="button">기록 지우기</button>
     </aside>
   </div>
+  </section>
+
+  <section class="snap" id="career">
+    <div class="wrap">
+      <div class="sec-head"><h2>직무 관련 경험</h2><span class="count">줄을 누르면 자세한 내용과 Notion 링크가 나와요</span></div>
+      <div class="career" id="career-list"></div>
+    </div>
   </section>
 
   <section class="snap" id="projects">
@@ -713,10 +766,11 @@ img[src^="assets/dnf/"]{object-fit:contain !important;background:#fff !important
     </div>
   </section>
 </main>
-<a class="next-cue" id="nextCue" href="#projects">프로젝트<b aria-hidden="true">▼</b></a>
+<a class="next-cue" id="nextCue" href="#career">직무 관련 경험<b aria-hidden="true">▼</b></a>
 
 <ul class="dots" aria-label="구역 이동">
   <li><a href="#profile" class="on"><span>프로필</span></a></li>
+  <li><a href="#career"><span>직무 관련 경험</span></a></li>
   <li><a href="#projects"><span>프로젝트</span></a></li>
   <li><a href="#skills"><span>기술</span></a></li>
   <li><a href="#history"><span>이력</span></a></li>
@@ -2738,7 +2792,7 @@ document.addEventListener('click', e => {
     }
   }
   hero.addEventListener('pointerdown', e => {
-    if(e.button !== 0 || e.target.closest('a,button,.score-box,.hero-stack')) return;
+    if(e.button !== 0 || e.target.closest('a,button,.score-box,.career')) return;
     const now = performance.now();
     if(now - lastAtk < WEAPONS[weapon].cd) return;
     lastAtk = now;
@@ -3260,10 +3314,11 @@ const STACK = [
     {n:'Pixel Shader', d:['3D Model 렌더링, Cube 6면에 스프라이트 UV로 텍스처 입히기', 'Texture 2D Array 인덱스 접근으로 Texture Splatting 다중 텍스처 블렌딩', 'Water Shader: UV Scroll로 물결, 윤슬, 플레이어가 지나간 자리에 파동 효과', 'UI Fade In / Out, 로딩 진행도 기반 흑백 → 컬러 전환, 각종 Effect', 'Channel Packing된 Sky Texture와 구면 UV 매핑으로 Sky Box 구현']},
     {n:'Constant Buffer', d:['카메라, 조명, Material 등 렌더링 데이터를 구조체 단위로 GPU에 전달하고 관리']},
     {n:'Deferred Shader', d:['G-Buffer 기반 Deferred Rendering 구현', '다수 광원 처리 시 연산 비용을 줄이는 Deferred Lighting 구조 적용']}]},
-  {name:'그래픽스, 엔진', items:[
+  {name:'그래픽스', items:[
     {n:'DirectX 11', d:['Vertex / Pixel Shader, Constant Buffer를 활용한 Shader 기반 렌더링 파이프라인 학습', 'FBX 모델 파싱과 Bone 계층 구조로 3D Model 및 Animation Rendering 시스템 구현', '개인 프로젝트: Viewport 기반 멀티 카메라 렌더링으로 분할 화면 구현', '팀 프로젝트: 자체 엔진 기반 맵 툴, 클라이언트 콘텐츠, Texture Splatting 지형 렌더링', '던전 앤 파이터 모작(개발 중): 2D 스프라이트 캐릭터, 아바타 레이어, 플레이어 State 구현']},
     {n:'DirectX 9', d:['고정 렌더링 파이프라인과 Local → World → View → Projection → Viewport → Screen 변환 과정 이해', '팀 프로젝트에서 Tile / Cube Mesh 구현, 스프라이트 시트 UV로 Texture Mapping']},
-    {n:'Win API', d:['GDI+ 2D 디펜스 게임(개인 학습), GDI 컵헤드 모작', 'GDI 2D 스프라이트 렌더링과 Double Buffering으로 CPU 렌더링 원리 학습']},
+    {n:'Win API', d:['GDI+ 2D 디펜스 게임(개인 학습), GDI 컵헤드 모작', 'GDI 2D 스프라이트 렌더링과 Double Buffering으로 CPU 렌더링 원리 학습']}]},
+  {name:'게임 엔진', items:[
     {n:'Unity', d:['2D 탑다운 액션 RPG: 이동, 몬스터 전투, 퀘스트, 던전, 보스 콘텐츠 구현', 'Scene, Prefab, Rigid Body, UI Canvas 활용과 C# 코드 작성']},
     {n:'MSW (메이플 월드)', d:['맞짱: 미니게임 배틀 진행 중 — 유저 매칭, 대기 룸, 미니게임 인트로 제작']},
     {n:'MSW 서버', d:['Client, Client Only, Server, Server Only 등 MSW 엔진 내부 서버 구조를 이해하고 매칭 로직과 미니게임 시작 대기방 제작에 활용']}]},
@@ -3323,54 +3378,85 @@ const STACK = [
     {n:'Winsock (TCP)', d:['Winsock TCP 기반 1:N 콘솔 채팅 서버 / 클라이언트 제작, 외부 PC 접속 테스트', '마피아 게임 서버에서 소켓, 주소를 클래스로 감싼 정적 라이브러리(NetLib) 제작', '헤더(타입+길이)를 먼저 받고 길이만큼 본문을 받아 TCP 메시지 경계 처리', '마피아 서버에서 모든 요청을 서버가 다시 판정하고, 조작 패킷 14종, 메모리 검색으로 직접 공격해 검증', '던전 앤 파이터 모작에서 바뀐 값만 전송하는 변수 동기화(NetVar)와 중계 서버 제작']},
     {n:'Multi Thread', d:['Accept 스레드와 클라이언트별 수신 스레드를 두고, 받은 내용은 이벤트 큐로 main 스레드에 전달', 'mutex로 보호하는 지점을 이벤트 큐 하나로 제한하고 공유 데이터는 main 스레드에서만 수정', '연결이 끊긴 수신 스레드는 main 스레드에서 join']},
     {n:'Smart Pointer', d:['소켓, 클라이언트 객체를 unique_ptr로 관리하고 소유권 이동은 std::move로 명시', '팩토리가 unique_ptr을 반환해 해제 경로를 소유자 하나로 고정']}]},
-  {name:'협업, AI', items:[
+  {name:'협업', items:[
     {n:'GitHub', d:['DirectX 9 팀 프로젝트, DirectX 11 개인 / 팀 프로젝트에서 버전 관리, 코드 공유, 테스트']},
     {n:'Notion', d:['팀 프로젝트 전체 계획, 출퇴근 관리, 프로젝트 정리 문서화']},
     {n:'Slack', d:['팀 프로젝트 To-do List, 버그, 개선 사항 공유']},
     {n:'Jira', d:['팀 프로젝트 일정 관리, 이슈 추적']},
     {n:'Figma', d:['Notion에서 정리한 문서 시각화']},
-    {n:'Google Drive', d:['팀 프로젝트 리소스 관리']},
+    {n:'Google Drive', d:['팀 프로젝트 리소스 관리']}]},
+  {name:'AI', items:[
     {n:'Claude', d:['멀티 카메라 렌더링 구조를 화면 오버레이가 가능한 구조로 리팩터링할 때 반대 논거, 대안 검토, 측정용 코드 작성에 활용', 'MSW 엔진 MCP 연동, mLua 구현 보조 및 검토']},
     {n:'Codex', d:['DirectX 11 자체 엔진의 모바일 연동 진행', 'Diligent 라이브러리로 안드로이드 APK 추출 후 실행 성공']}]}
 ];
 (() => {
-  const box = document.querySelector('.hero-stack'), tabs = document.getElementById('stackTabs'), chips = document.getElementById('stackChips');
-  if(!tabs) return;
+  const N = 'https://conscious-sun-4a1.notion.site/';
+  const CAREER = [
+    {name:'C++ / STL', sum:'자체 엔진 개발, 컨테이너 직접 구현', stack:['언어', 'STL, 자료구조'],
+      desc:['C++ 기반 Win API, DirectX 9, 11 자체 엔진 구조 및 콘텐츠 개발', 'Vector, List, Deque, String 직접 구현으로 STL 내부 동작 학습 후, 데이터 특성에 맞춰 컨테이너를 구분해 사용'], links:[['자료구조, 알고리즘', '3ea2ae810b66803d98b2f37f19e7e2ac']]},
+    {name:'DirectX / 3D', sum:'Deferred Rendering, HLSL Shader, 멀티 카메라', stack:['그래픽스', 'Shader', '수학'],
+      desc:['Deferred Rendering, HLSL Shader(Water, Grass, Dissolve, Fade), Skeletal Animation', 'Viewport 기반 Multi Camera Rendering, RGBA Mask 기반 Texture Splatting'],
+      links:[['멀티 카메라 렌더링', 'a362ae810b668318908401a83b5fdb94'], ['물 표현하기', '3c42ae810b668071831ce5ce8bd0d18a'], ['흔들리는 풀', '3c42ae810b66806988cefaf537dfbbd0'], ['시민 시스템(Dissolve)', '3c42ae810b66801b953bcb7e9bcf3b5a'], ['Canvas UI(Fade)', '8c92ae810b6683a3975b015f59fd0f31'], ['애니메이션 블렌딩', '8b42ae810b6683ecb57f81c7d4872462'], ['본 스키닝', '2a32ae810b66800693dbf1ca84c21a17'], ['텍스처 스플래팅', 'b852ae810b66824886f98107eb515b42']]},
+    {name:'엔진 기능 개발', sum:'컴포넌트 구조, Event Bus, 충돌, 리소스 관리', stack:['디자인 패턴'],
+      desc:['Component, Prototype, Factory 기반 오브젝트와 Scene 구조, GameManager를 단일 창구로 둔 엔진 구조 구현', 'Event Bus, 타입별 Collision Group, Resource Manager, Skeletal Animation 등 엔진 공용 시스템 구현', '던전 앤 파이터 모작(개발 중): 2D 스프라이트 아바타 레이어, 객체별 State 복제, 변수 동기화(NetVar) 구현'],
+      links:[['Event Bus', '3ec2ae810b6682bf904781c734a58af6'], ['Collision 시스템', '49e2ae810b6683a98c4081ca170727af'], ['본 스키닝', '2a32ae810b66800693dbf1ca84c21a17'], ['애니메이션 블렌딩', '8b42ae810b6683ecb57f81c7d4872462'], ['이펙트 시스템', '8622ae810b66833b82c18170664b8f11'], ['던전 앤 파이터 모작', '43a2ae810b6681c798acf6e66044b5f6']]},
+    {name:'콘텐츠 로직 구현', sum:'플레이어, 몬스터, 보스, UI, 카메라 연출', stack:['게임 시스템', '게임 엔진'],
+      desc:['Player / Monster / Boss 전투, Dungeon, Interactive Object, NPC, HUD / Screen UI', '시네마틱 카메라 연출, 2Player 분할 화면 협동 콘텐츠'],
+      links:[['링크/크링 플레이어', '7792ae810b66838b8f7181a7c0b42826'], ['몬스터 8종', '0bb2ae810b66826ab76a816cf56803e6'], ['State 패턴', '58f2ae810b6683c6827e817674e63d62'], ['인터렉티브 오브젝트', 'be12ae810b6683b08d4001a16ef46c9c'], ['트리거 박스', '3c42ae810b66803d9aa4c6647e7f41b5'], ['시민 시스템', '3c42ae810b66801b953bcb7e9bcf3b5a'], ['아이템, 인벤토리', '9f82ae810b66824bb88d814edf3998dc'], ['체력, EX스킬 HUD', '3c52ae810b6680f78295db0350496512'], ['시네마틱 카메라', '1e72ae810b66838d90f901327c4892c7'], ['이펙트 시스템', '8622ae810b66833b82c18170664b8f11']]},
+    {name:'툴 제작', sum:'ImGui 기반 맵 툴, 팀 프로젝트 2회 담당', stack:['라이브러리, GUI'],
+      desc:['ImGui 기반 맵 툴 제작(팀 프로젝트 2회 담당)', 'Object, Trigger, Cinematic Camera 데이터를 툴에서 편집해 JSON, Binary로 저장하고 Client에서 파싱하는 데이터 파이프라인 구현'],
+      links:[['게임 콘텐츠 제작 툴', '3c52ae810b66805cbab1d3fdb4b9bd81'], ['큐브 기반 맵툴', '3c52ae810b6681f4ac0cca63b0b892f9'], ['UV 기반 타일, 큐브', '3c52ae810b66805fa5e5c31e2747fdd9']]},
+    {name:'최적화', sum:'Light 연산, Draw Call, 로딩 시간 감소', stack:['최적화'],
+      desc:['Scissor Rect와 Camera Area Culling으로 멀티 카메라 Light 연산 감소, Instance Draw로 Draw Call 감소', 'Assimp 리소스 Binary 변환으로 로딩 단축, 프레임 분할 생성으로 병목 해결'],
+      links:[['멀티 카메라 리팩터링', '3ca2ae810b668071b2c3ed330038a6d0'], ['인스턴스 메쉬', '3c42ae810b6680f9ba62ebc2cdd1c28c'], ['프레임 분할 생성', '8622ae810b66833b82c18170664b8f11']]},
+    {name:'시스템 개선', sum:'성능을 측정해 렌더링 구조 결정', stack:[],
+      desc:['멀티 카메라 렌더링 구조 리팩터링(대안 구현 후 성능 측정으로 구조 결정)', '프로젝트를 진행하면서 꾸준히 기능 수정 및 리팩터링 진행'],
+      links:[['멀티 카메라 리팩터링', '3ca2ae810b668071b2c3ed330038a6d0'], ['멀티 카메라 렌더링', 'a362ae810b668318908401a83b5fdb94']]},
+    {name:'서버 프로그래밍', sum:'Winsock TCP 채팅 서버, 7인 마피아 게임 서버', stack:['네트워크'],
+      desc:['Winsock 기반 TCP 채팅 서버 구현(패킷 구조체, 수신 스레드, 이벤트 큐)', '서버가 단계, 투표, 능력, 승패를 판정하는 7인 마피아 게임 서버 제작(조작 패킷, 메모리 검색 보안 테스트)', 'MSW 서버 연동 매칭 룸 구현'],
+      links:[['이벤트 큐 채팅 서버', '3f92ae810b668157ab40dd36da3eed96'], ['CMD 마피아 서버', '3f92ae810b66818088fdc6fe6f4df4cf'], ['맞짱(MSW)', '3d12ae810b66800196f4fcb61b71c0ba'], ['TCP/IP 소켓', '3cb2ae810b66800a895ec31f05a92741']]},
+    {name:'협업 환경', sum:'Git 기반 팀 프로젝트, Notion / Slack / Jira', stack:['협업'],
+      desc:['Git 기반 팀 프로젝트(브랜치 운영, Commit 규칙), Notion / Slack / Jira 활용', '툴과 Client 기능 연동 및 테스트'],
+      links:[['듀엣 나이트 어비스(6인)', '34f2ae810b668050aa66c70d846603f2'], ['위조덤(4인)', '3c52ae810b66803086a2eb921ee546a1'], ['맞짱(2인)', '3d12ae810b66800196f4fcb61b71c0ba']]},
+    {name:'AI 활용 경험', sum:'코드 검증, 성능 측정 자동화', stack:['AI'],
+      desc:['생성형 AI를 코드 검증, 측정 자동화에 활용한 멀티 카메라 렌더링 리팩터링', '자체 엔진 모바일 연동, MSW 엔진 MCP 연동, mLua 구현 보조 및 검토'],
+      links:[['멀티 카메라 리팩터링', '3ca2ae810b668071b2c3ed330038a6d0'], ['자체엔진 모바일 연동', '3d12ae810b668042bd16ed30750273d7'], ['맞짱(MSW)', '3d12ae810b66800196f4fcb61b71c0ba']]}
+  ];
+  const box = document.getElementById('career-list');
+  if(!box) return;
+  // details name: 하나를 열면 나머지는 브라우저가 닫아 줌
+  box.innerHTML = CAREER.map(r => `<details class="career-row" name="career"><summary><b>${esc(r.name)}</b><span>${esc(r.sum)}</span></summary><div class="career-body">` +
+    r.desc.map(d => `<p>${esc(d)}</p>`).join('') +
+    (r.links.length ? `<div class="career-links"><b>Notion</b>${r.links.map(([t, id]) => `<a href="${N + id}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div>` : '') +
+    '<ul class="stack-chips">' + r.stack.map(n => { const i = STACK.findIndex(c => c.name === n);
+      return STACK[i].items.map((t, k) => `<li><button type="button" data-i="${i}" data-k="${k}" aria-expanded="false">${esc(t.n)}</button></li>`).join(''); }).join('') +
+    '</ul></div></details>').join('');
   const pop = Object.assign(document.createElement('div'), {className:'stack-pop', hidden:true});
   pop.setAttribute('role', 'dialog');
   box.append(pop);
-  let cur = 0, open = null;
-  const close = () => { pop.hidden = true; open = null; chips.querySelectorAll('button').forEach(b => b.setAttribute('aria-expanded', 'false')); };
-  const show = i => {
-    cur = i; close();
-    tabs.querySelectorAll('button').forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
-    chips.innerHTML = STACK[i].items.map((t, k) => `<li><button type="button" data-k="${k}" aria-expanded="false">${esc(t.n)}</button></li>`).join('') +
-      '<li class="stack-hint" aria-hidden="true">← 눌러서 자세히</li>';
-  };
-  // 태그를 누르면 그 기술의 활용 경험을 태그 바로 아래에 팝업으로
+  let open = null;
+  const close = () => { pop.hidden = true; if(open) open.setAttribute('aria-expanded', 'false'); open = null; };
+  // 기술을 누르면 활용 경험을 바로 아래에 팝업으로
   const detail = btn => {
-    const it = STACK[cur].items[+btn.dataset.k];
     if(open === btn){ close(); return; }
     close(); open = btn; btn.setAttribute('aria-expanded', 'true');
-    pop.innerHTML = `<div class="sp-head"><b>${esc(it.n)}</b><span>${esc(STACK[cur].name)}</span><button type="button" class="sp-x" aria-label="닫기">✕</button></div>` +
+    const c = STACK[+btn.dataset.i], it = c.items[+btn.dataset.k];
+    pop.innerHTML = `<div class="sp-head"><b>${esc(it.n)}</b><span>${esc(c.name)}</span><button type="button" class="sp-x" aria-label="닫기">✕</button></div>` +
       `<ul>${it.d.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
     pop.hidden = false;
     const b = btn.getBoundingClientRect(), r = box.getBoundingClientRect();
-    pop.style.top = (b.bottom - r.top + 8) + 'px';
+    // 아래 자리가 모자라면 위로
+    const up = b.bottom + 8 + pop.offsetHeight > innerHeight && b.top - 8 - pop.offsetHeight > 64;
+    pop.style.top = (up ? b.top - r.top - 8 - pop.offsetHeight : b.bottom - r.top + 8) + 'px';
     pop.style.left = Math.max(0, Math.min(b.left - r.left, r.width - pop.offsetWidth)) + 'px';
   };
-  tabs.innerHTML = STACK.map((c, i) => `<button type="button" role="tab" data-i="${i}">${esc(c.name)}<span class="n">${c.items.length}</span></button>`).join('');
-  tabs.addEventListener('click', e => { const b = e.target.closest('button'); if(b) show(+b.dataset.i); });
-  tabs.addEventListener('keydown', e => {
-    if(!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
-    show((cur + (e.key === 'ArrowRight' ? 1 : -1) + STACK.length) % STACK.length);
-    tabs.children[cur].focus();
+  box.addEventListener('click', e => {
+    if(e.target.closest('.sp-x')){ const o = open; close(); o && o.focus(); return; }
+    const b = e.target.closest('.stack-chips button');
+    if(b) detail(b); else if(e.target.closest('summary')) close();
   });
-  chips.addEventListener('click', e => { const b = e.target.closest('button'); if(b) detail(b); });
-  pop.addEventListener('click', e => { if(e.target.closest('.sp-x')){ const o = open; close(); o && o.focus(); } });
   document.addEventListener('click', e => { if(open && !box.contains(e.target)) close(); });
   document.addEventListener('keydown', e => { if(e.key === 'Escape' && open){ const o = open; close(); o.focus(); } });
-  show(0);
 })();
 
 const ROAD_KINDS = {school:['학교','#2B50D9'], army:['군 복무','#3E8E5E'], edu:['교육','#D08A10'], project:['프로젝트','#E5484D'], cert:['자격','#8B5CF6']};
