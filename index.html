@@ -195,21 +195,35 @@ html.lock .dots{visibility:hidden}
 .career-row summary::-webkit-details-marker{display:none}
 .career-row summary::after{content:"▼";font-size:11px;color:var(--sub)}
 .career-row[open] summary::after{content:"▲"}
-.career-row summary:hover,.career-row[open] summary{background:#FFF4D2}
+.career-row summary:hover{background:#FFF4D2}
 .career-row summary b{font-family:var(--pixel);font-size:16px}
 .career-row summary span{font-size:15px;color:var(--sub)}
-.career-body{padding:14px 18px 18px 204px}
-.career-body p{margin:0 0 6px;font-size:15px}
-.career-links{display:flex;flex-wrap:wrap;gap:4px 14px;margin:12px 0 14px;font-size:14px}
-.career-links b{color:var(--accent)}
-.career-links a{text-underline-offset:3px;text-decoration-color:var(--fill)}
-.career-links a:hover{background:#FFE9A8}
+.career-body{padding:4px 18px 18px}
+.career-items{margin:0 -12px;padding:0;list-style:none}
+.career-items li:nth-child(even){background:#F6F1E7}
+.career-items li{display:grid;grid-template-columns:170px 1fr auto;gap:16px;align-items:baseline;padding:7px 12px;border-bottom:1px solid #B8AD9E;font-size:15px;line-height:1.5}
+.career-items a{padding:1px 8px;font-family:var(--pixel);font-size:12px;text-decoration:none;white-space:nowrap;background:#FFE9A8;border:2px solid var(--ink)}
+.career-items a:hover{background:var(--fill)}
+.career-sub{margin:14px 0 6px;font-family:var(--pixel);font-size:13px;color:var(--sub)}
+/* 열린 칸: 제목부터 사용 기술까지 한 덩어리로, 위아래 칸보다 크게 */
+.career-row[open]{position:relative;z-index:1;margin:12px -16px;background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.career-row[open] summary{grid-template-columns:186px 1fr auto;padding:16px 31px;background:var(--fill);border-bottom:3px solid var(--ink)}
+.career-row[open] summary b{font-size:20px}
+.career-row[open] summary span,.career-row[open] summary::after{color:var(--ink)}
+.career-row[open] summary span{font-size:16px}
+.career-row[open] .career-body{padding:10px 31px 24px}
+.career-row[open] .career-items li{grid-template-columns:186px 1fr auto;padding:12px;font-size:16px}
 .career .stack-chips{gap:5px}
 .career .stack-chips button{padding:1px 8px}
 @media (max-width:700px){
   .career-row summary{grid-template-columns:1fr auto;gap:2px 12px}
   .career-row summary span{grid-row:2;font-size:14px}
-  .career-body{padding:12px 18px 16px}
+  .career-items li{grid-template-columns:1fr auto;gap:2px 12px}
+  .career-items span{grid-row:2;grid-column:1/-1}
+  .career-row[open]{margin:10px -10px}
+  .career-row[open] summary{grid-template-columns:1fr auto;padding:14px 18px}
+  .career-row[open] .career-body{padding:8px 18px 20px}
+  .career-row[open] .career-items li{grid-template-columns:1fr auto;font-size:15px}
 }
 .stack-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
 .stack-chips button{padding:3px 10px;font-family:var(--pixel);font-size:13px;background:#fff;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);cursor:pointer}
@@ -3391,43 +3405,73 @@ const STACK = [
 ];
 (() => {
   const N = 'https://conscious-sun-4a1.notion.site/';
+  // items: [항목, 한 줄 설명, Notion 페이지 id (없으면 생략)]
   const CAREER = [
-    {name:'C++ / STL', sum:'자체 엔진 개발, 컨테이너 직접 구현', stack:['언어', 'STL, 자료구조'],
-      desc:['C++ 기반 Win API, DirectX 9, 11 자체 엔진 구조 및 콘텐츠 개발', 'Vector, List, Deque, String 직접 구현으로 STL 내부 동작 학습 후, 데이터 특성에 맞춰 컨테이너를 구분해 사용'], links:[['자료구조, 알고리즘', '3ea2ae810b66803d98b2f37f19e7e2ac']]},
-    {name:'DirectX / 3D', sum:'Deferred Rendering, HLSL Shader, 멀티 카메라', stack:['그래픽스', 'Shader', '수학'],
-      desc:['Deferred Rendering, HLSL Shader(Water, Grass, Dissolve, Fade), Skeletal Animation', 'Viewport 기반 Multi Camera Rendering, RGBA Mask 기반 Texture Splatting'],
-      links:[['멀티 카메라 렌더링', 'a362ae810b668318908401a83b5fdb94'], ['물 표현하기', '3c42ae810b668071831ce5ce8bd0d18a'], ['흔들리는 풀', '3c42ae810b66806988cefaf537dfbbd0'], ['시민 시스템(Dissolve)', '3c42ae810b66801b953bcb7e9bcf3b5a'], ['Canvas UI(Fade)', '8c92ae810b6683a3975b015f59fd0f31'], ['애니메이션 블렌딩', '8b42ae810b6683ecb57f81c7d4872462'], ['본 스키닝', '2a32ae810b66800693dbf1ca84c21a17'], ['텍스처 스플래팅', 'b852ae810b66824886f98107eb515b42']]},
-    {name:'엔진 기능 개발', sum:'컴포넌트 구조, Event Bus, 충돌, 리소스 관리', stack:['디자인 패턴'],
-      desc:['Component, Prototype, Factory 기반 오브젝트와 Scene 구조, GameManager를 단일 창구로 둔 엔진 구조 구현', 'Event Bus, 타입별 Collision Group, Resource Manager, Skeletal Animation 등 엔진 공용 시스템 구현', '던전 앤 파이터 모작(개발 중): 2D 스프라이트 아바타 레이어, 객체별 State 복제, 변수 동기화(NetVar) 구현'],
-      links:[['Event Bus', '3ec2ae810b6682bf904781c734a58af6'], ['Collision 시스템', '49e2ae810b6683a98c4081ca170727af'], ['본 스키닝', '2a32ae810b66800693dbf1ca84c21a17'], ['애니메이션 블렌딩', '8b42ae810b6683ecb57f81c7d4872462'], ['이펙트 시스템', '8622ae810b66833b82c18170664b8f11'], ['던전 앤 파이터 모작', '43a2ae810b6681c798acf6e66044b5f6']]},
-    {name:'콘텐츠 로직 구현', sum:'플레이어, 몬스터, 보스, UI, 카메라 연출', stack:['게임 시스템', '게임 엔진'],
-      desc:['Player / Monster / Boss 전투, Dungeon, Interactive Object, NPC, HUD / Screen UI', '시네마틱 카메라 연출, 2Player 분할 화면 협동 콘텐츠'],
-      links:[['링크/크링 플레이어', '7792ae810b66838b8f7181a7c0b42826'], ['몬스터 8종', '0bb2ae810b66826ab76a816cf56803e6'], ['State 패턴', '58f2ae810b6683c6827e817674e63d62'], ['인터렉티브 오브젝트', 'be12ae810b6683b08d4001a16ef46c9c'], ['트리거 박스', '3c42ae810b66803d9aa4c6647e7f41b5'], ['시민 시스템', '3c42ae810b66801b953bcb7e9bcf3b5a'], ['아이템, 인벤토리', '9f82ae810b66824bb88d814edf3998dc'], ['체력, EX스킬 HUD', '3c52ae810b6680f78295db0350496512'], ['시네마틱 카메라', '1e72ae810b66838d90f901327c4892c7'], ['이펙트 시스템', '8622ae810b66833b82c18170664b8f11']]},
-    {name:'툴 제작', sum:'ImGui 기반 맵 툴, 팀 프로젝트 2회 담당', stack:['라이브러리, GUI'],
-      desc:['ImGui 기반 맵 툴 제작(팀 프로젝트 2회 담당)', 'Object, Trigger, Cinematic Camera 데이터를 툴에서 편집해 JSON, Binary로 저장하고 Client에서 파싱하는 데이터 파이프라인 구현'],
-      links:[['게임 콘텐츠 제작 툴', '3c52ae810b66805cbab1d3fdb4b9bd81'], ['큐브 기반 맵툴', '3c52ae810b6681f4ac0cca63b0b892f9'], ['UV 기반 타일, 큐브', '3c52ae810b66805fa5e5c31e2747fdd9']]},
-    {name:'최적화', sum:'Light 연산, Draw Call, 로딩 시간 감소', stack:['최적화'],
-      desc:['Scissor Rect와 Camera Area Culling으로 멀티 카메라 Light 연산 감소, Instance Draw로 Draw Call 감소', 'Assimp 리소스 Binary 변환으로 로딩 단축, 프레임 분할 생성으로 병목 해결'],
-      links:[['멀티 카메라 리팩터링', '3ca2ae810b668071b2c3ed330038a6d0'], ['인스턴스 메쉬', '3c42ae810b6680f9ba62ebc2cdd1c28c'], ['프레임 분할 생성', '8622ae810b66833b82c18170664b8f11']]},
-    {name:'시스템 개선', sum:'성능을 측정해 렌더링 구조 결정', stack:[],
-      desc:['멀티 카메라 렌더링 구조 리팩터링(대안 구현 후 성능 측정으로 구조 결정)', '프로젝트를 진행하면서 꾸준히 기능 수정 및 리팩터링 진행'],
-      links:[['멀티 카메라 리팩터링', '3ca2ae810b668071b2c3ed330038a6d0'], ['멀티 카메라 렌더링', 'a362ae810b668318908401a83b5fdb94']]},
-    {name:'서버 프로그래밍', sum:'Winsock TCP 채팅 서버, 7인 마피아 게임 서버', stack:['네트워크'],
-      desc:['Winsock 기반 TCP 채팅 서버 구현(패킷 구조체, 수신 스레드, 이벤트 큐)', '서버가 단계, 투표, 능력, 승패를 판정하는 7인 마피아 게임 서버 제작(조작 패킷, 메모리 검색 보안 테스트)', 'MSW 서버 연동 매칭 룸 구현'],
-      links:[['이벤트 큐 채팅 서버', '3f92ae810b668157ab40dd36da3eed96'], ['CMD 마피아 서버', '3f92ae810b66818088fdc6fe6f4df4cf'], ['맞짱(MSW)', '3d12ae810b66800196f4fcb61b71c0ba'], ['TCP/IP 소켓', '3cb2ae810b66800a895ec31f05a92741']]},
-    {name:'협업 환경', sum:'Git 기반 팀 프로젝트, Notion / Slack / Jira', stack:['협업'],
-      desc:['Git 기반 팀 프로젝트(브랜치 운영, Commit 규칙), Notion / Slack / Jira 활용', '툴과 Client 기능 연동 및 테스트'],
-      links:[['듀엣 나이트 어비스(6인)', '34f2ae810b668050aa66c70d846603f2'], ['위조덤(4인)', '3c52ae810b66803086a2eb921ee546a1'], ['맞짱(2인)', '3d12ae810b66800196f4fcb61b71c0ba']]},
-    {name:'AI 활용 경험', sum:'코드 검증, 성능 측정 자동화', stack:['AI'],
-      desc:['생성형 AI를 코드 검증, 측정 자동화에 활용한 멀티 카메라 렌더링 리팩터링', '자체 엔진 모바일 연동, MSW 엔진 MCP 연동, mLua 구현 보조 및 검토'],
-      links:[['멀티 카메라 리팩터링', '3ca2ae810b668071b2c3ed330038a6d0'], ['자체엔진 모바일 연동', '3d12ae810b668042bd16ed30750273d7'], ['맞짱(MSW)', '3d12ae810b66800196f4fcb61b71c0ba']]}
+    {name:'C++ / STL', sum:'자체 엔진 개발, 컨테이너 직접 구현', stack:['언어', 'STL, 자료구조'], items:[
+      ['자체 엔진 개발', 'C++ 기반 Win API, DirectX 9, 11 엔진 구조와 콘텐츠 개발'],
+      ['컨테이너 직접 구현', 'Vector, List, Deque, String을 만들며 STL 내부 동작 학습', '3ea2ae810b66803d98b2f37f19e7e2ac'],
+      ['컨테이너 구분 사용', '데이터 특성에 맞는 STL 컨테이너를 골라 사용']]},
+    {name:'DirectX / 3D', sum:'Deferred Rendering, HLSL Shader, 멀티 카메라', stack:['그래픽스', 'Shader', '수학'], items:[
+      ['멀티 카메라 렌더링', '카메라마다 Viewport를 두어 한 화면을 나눠 그림', 'a362ae810b668318908401a83b5fdb94'],
+      ['Deferred Rendering', 'Diffuse, Normal, Depth를 저장한 뒤 조명을 한 번에 계산'],
+      ['물 표현하기', '흐르는 Normal, 왜곡 텍스처와 플레이어가 지나간 물결을 결합', '3c42ae810b668071831ce5ce8bd0d18a'],
+      ['흔들리는 풀', '바람과 플레이어 움직임에 따라 Vertex Shader에서 풀을 변형', '3c42ae810b66806988cefaf537dfbbd0'],
+      ['Dissolve', '시민이 마지막 지점에 도착하면 녹아 없어지듯 사라지는 효과', '3c42ae810b66801b953bcb7e9bcf3b5a'],
+      ['Canvas UI(Fade)', '화면 영역마다 UI를 따로 배치하고 Fade 연출 적용', '8c92ae810b6683a3975b015f59fd0f31'],
+      ['본 스키닝', 'Bone Matrix로 정점을 움직이는 Skeletal Animation', '2a32ae810b66800693dbf1ca84c21a17'],
+      ['애니메이션 블렌딩', '두 동작의 Pose를 보간해 끊김 없이 전환', '8b42ae810b6683ecb57f81c7d4872462'],
+      ['텍스처 스플래팅', 'RGBA Mask로 한 지형 위에 여러 텍스처를 섞어 표현', 'b852ae810b66824886f98107eb515b42']]},
+    {name:'엔진 기능 개발', sum:'컴포넌트 구조, Event Bus, 충돌, 리소스 관리', stack:['디자인 패턴'], items:[
+      ['엔진 구조', 'Component, Prototype, Factory 기반 구조, GameManager를 단일 창구로 사용'],
+      ['Event Bus', '시스템끼리 직접 참조하지 않고 이벤트를 주고받는 통신 계층', '3ec2ae810b6682bf904781c734a58af6'],
+      ['Collision 시스템', '타입별 그룹끼리만 검사하고 충돌 시작, 유지, 종료를 구분', '49e2ae810b6683a98c4081ca170727af'],
+      ['Resource Manager', 'Texture, Shader, Model을 재사용해 중복 로딩 방지'],
+      ['이펙트 시스템', '위치 고정, 캐릭터 부착, 본 소켓 부착 방식으로 이펙트 관리', '8622ae810b66833b82c18170664b8f11'],
+      ['던전 앤 파이터 모작', '개발 중, 아바타 레이어, 객체별 State 복제, 변수 동기화(NetVar)', '43a2ae810b6681c798acf6e66044b5f6']]},
+    {name:'콘텐츠 로직 구현', sum:'플레이어, 몬스터, 보스, UI, 카메라 연출', stack:['게임 시스템', '게임 엔진'], items:[
+      ['링크/크링 플레이어', '근거리와 원거리로 역할을 나눈 2인 협력 전투', '7792ae810b66838b8f7181a7c0b42826'],
+      ['몬스터 8종', '근접 압박, 원거리 견제, 추적 등 이동과 공격 방식을 구분', '0bb2ae810b66826ab76a816cf56803e6'],
+      ['State 패턴', 'Player와 Monster의 동작을 상태별 클래스로 분리', '58f2ae810b6683c6827e817674e63d62'],
+      ['인터렉티브 오브젝트', '보물상자, 잠긴 문, 스위치 등 입력하면 동작하는 오브젝트', 'be12ae810b6683b08d4001a16ef46c9c'],
+      ['트리거 박스', '영역에 들어오면 몬스터 스폰, 연출, 레벨 이동 실행', '3c42ae810b66803d9aa4c6647e7f41b5'],
+      ['시민 시스템', '정해진 경로를 따라 걷거나 달리는 생활형 NPC', '3c42ae810b66801b953bcb7e9bcf3b5a'],
+      ['아이템, 인벤토리', '즉시 쓰는 아이템과 보관하는 아이템을 구분', '9f82ae810b66824bb88d814edf3998dc'],
+      ['체력, EX스킬 HUD', '전투 상태에 따라 체력과 EX 게이지를 바로 반영', '3c52ae810b6680f78295db0350496512'],
+      ['시네마틱 카메라', 'KeyFrame 기반으로 보스 등장, 맵 이동 장면 연출', '1e72ae810b66838d90f901327c4892c7']]},
+    {name:'툴 제작', sum:'ImGui 기반 맵 툴, 팀 프로젝트 2회 담당', stack:['라이브러리, GUI'], items:[
+      ['게임 콘텐츠 제작 툴', '오브젝트, 트리거, 조명, 시네마틱을 편집하고 JSON으로 저장해 Client에서 재현', '3c52ae810b66805cbab1d3fdb4b9bd81'],
+      ['큐브 기반 맵툴', '타일과 큐브로 공간을 만들고 면을 골라 텍스처를 입히는 ImGui 툴', '3c52ae810b6681f4ac0cca63b0b892f9'],
+      ['UV 기반 타일, 큐브', '텍스처 아틀라스에서 고른 칸을 면마다 다르게 적용', '3c52ae810b66805fa5e5c31e2747fdd9']]},
+    {name:'최적화', sum:'Light 연산, Draw Call, 로딩 시간 감소', stack:['최적화'], items:[
+      ['멀티 카메라 Light 감소', 'Scissor Rect와 Camera Area Culling으로 조명 연산 감소', '3ca2ae810b668071b2c3ed330038a6d0'],
+      ['인스턴스 메쉬', '반복되는 오브젝트를 한 번에 그려 Draw Call 감소', '3c42ae810b6680f9ba62ebc2cdd1c28c'],
+      ['프레임 분할 생성', '한 프레임에 몰리던 생성을 1프레임에 하나씩 나눠 병목 해결', '8622ae810b66833b82c18170664b8f11'],
+      ['Binary 리소스 변환', 'Assimp 리소스를 미리 Binary로 바꿔 로딩 단축']]},
+    {name:'시스템 개선', sum:'성능을 측정해 렌더링 구조 결정', stack:[], items:[
+      ['멀티 카메라 리팩터링', '대안을 구현하고 성능을 측정해 렌더링 구조 결정', '3ca2ae810b668071b2c3ed330038a6d0'],
+      ['꾸준한 개선', '프로젝트를 진행하면서 기능 수정과 리팩터링 진행']]},
+    {name:'서버 프로그래밍', sum:'Winsock TCP 채팅 서버, 7인 마피아 게임 서버', stack:['네트워크'], items:[
+      ['이벤트 큐 채팅 서버', 'Winsock TCP 기반, 수신 스레드가 받은 내용을 이벤트 큐로 처리', '3f92ae810b668157ab40dd36da3eed96'],
+      ['CMD 마피아 서버', '단계, 투표, 능력, 승패를 서버가 판정하는 7인 게임, 보안 테스트', '3f92ae810b66818088fdc6fe6f4df4cf'],
+      ['맞짱(MSW)', '서버가 대기열을 관리하는 매칭 룸', '3d12ae810b66800196f4fcb61b71c0ba'],
+      ['TCP/IP 소켓', '소켓 프로그래밍 학습 정리', '3cb2ae810b66800a895ec31f05a92741']]},
+    {name:'협업 환경', sum:'Git 기반 팀 프로젝트, Notion / Slack / Jira', stack:['협업'], items:[
+      ['듀엣 나이트 어비스', '6인 팀 프로젝트', '34f2ae810b668050aa66c70d846603f2'],
+      ['위조덤', '4인 팀 프로젝트', '3c52ae810b66803086a2eb921ee546a1'],
+      ['맞짱', '2인 팀 프로젝트', '3d12ae810b66800196f4fcb61b71c0ba'],
+      ['협업 방식', 'Git 브랜치 운영, Commit 규칙, 툴과 Client 기능 연동 및 테스트']]},
+    {name:'AI 활용 경험', sum:'코드 검증, 성능 측정 자동화', stack:['AI'], items:[
+      ['멀티 카메라 리팩터링', '생성형 AI를 코드 검증과 측정 자동화에 활용', '3ca2ae810b668071b2c3ed330038a6d0'],
+      ['자체엔진 모바일 연동', 'DirectX 11 자체 엔진을 안드로이드에서 실행', '3d12ae810b668042bd16ed30750273d7'],
+      ['맞짱(MSW)', 'MSW 엔진 MCP 연동, mLua 구현 보조 및 검토', '3d12ae810b66800196f4fcb61b71c0ba']]}
   ];
   const box = document.getElementById('career-list');
   if(!box) return;
   // details name: 하나를 열면 나머지는 브라우저가 닫아 줌
   box.innerHTML = CAREER.map(r => `<details class="career-row" name="career"><summary><b>${esc(r.name)}</b><span>${esc(r.sum)}</span></summary><div class="career-body">` +
-    r.desc.map(d => `<p>${esc(d)}</p>`).join('') +
-    (r.links.length ? `<div class="career-links"><b>Notion</b>${r.links.map(([t, id]) => `<a href="${N + id}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div>` : '') +
+    '<ul class="career-items">' + r.items.map(([t, d, id]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span>` +
+      (id ? `<a href="${N + id}" target="_blank" rel="noopener" aria-label="${esc(t)} Notion 새 창으로 열기">Notion ↗</a>` : '') + '</li>').join('') + '</ul>' +
+    (r.stack.length ? '<p class="career-sub">사용 기술</p>' : '') +
     '<ul class="stack-chips">' + r.stack.map(n => { const i = STACK.findIndex(c => c.name === n);
       return STACK[i].items.map((t, k) => `<li><button type="button" data-i="${i}" data-k="${k}" aria-expanded="false">${esc(t.n)}</button></li>`).join(''); }).join('') +
     '</ul></div></details>').join('');
