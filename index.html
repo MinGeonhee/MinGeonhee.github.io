@@ -693,7 +693,7 @@ img[src^="assets/dnf/"]{object-fit:contain !important;background:#fff !important
       <h3 class="stack-title">이력 한눈에 보기</h3>
       <div class="timeline summary">
         <div class="tl-row"><span class="tl-label">학력</span><ul class="sum-list"><li><time>2019.03 – 2025.02</time><span>나사렛대학교 IT융합학부 컴퓨터소프트웨어학과 졸업 (학점 3.5 / 4.5)</span></li></ul></div>
-        <div class="tl-row"><span class="tl-label">교육</span><ul class="sum-list"><li><time>2025.03 – 재학 중</time><span>쥬신 게임 아카데미, WinAPI, DirectX 9/11, C++ 게임 콘텐츠 제작 과정, 취업 과정 수강 중</span></li><li><time>2026.07.31</time><span>(MSW) 메이플 월드 크리에이터 온라인 부트캠프 3기 수료</span></li></ul></div>
+        <div class="tl-row"><span class="tl-label">교육</span><ul class="sum-list"><li><time>2025.03 – 2026.04</time><span>쥬신 게임 아카데미, WinAPI, DirectX 9/11, C++ 게임 콘텐츠 제작 과정</span></li><li><time>2026.07.31</time><span>(MSW) 메이플 월드 크리에이터 온라인 부트캠프 3기 수료</span></li></ul></div>
         <div class="tl-row"><span class="tl-label">프로젝트</span><ul class="sum-list"><li><time>2026.12 – 개발 중</time><span>던전 앤 파이터 모작, DirectX 11 자체 엔진, 2인, 캐릭터 구조, 플레이어 State, 변수 동기화 서버</span></li><li><time>2026.10 – 2026.11</time><span>CMD 마피아 게임 서버, Winsock TCP, 1인, 서버 권한 게임 로직, 보안 테스트</span></li><li><time>2026.10</time><span>콘솔 채팅 서버, Winsock TCP, 1인, 이벤트 큐 기반 멀티스레드 서버</span></li><li><time>2026.09 – 개발 중</time><span>맞짱 : 미니게임 배틀, MSW (mLua), 2인, 매칭 로직, 미니게임 제작</span></li><li><time>2026.01 – 2026.04</time><span>듀엣 나이트 어비스 모작, DirectX 11 자체 엔진, 6인, 맵 툴, 클라이언트 콘텐츠, 엔진 구조</span></li><li><time>2025.12 – 2026.01</time><span>젤다의 전설 : 쌍둥이의 모험, DirectX 11 자체 엔진, 1인, 엔진 구조, 클라이언트 콘텐츠</span></li><li><time>2025.08 – 2025.09</time><span>위조덤 모작, DirectX 9 자체 엔진, 4인, 맵 툴, 클라이언트 콘텐츠</span></li><li><time>2025.06 – 2025.07</time><span>컵헤드 모작, Win API, 1인, 프레임워크, 콘텐츠</span></li><li><time>2024 2학기</time><span>대학교 프로젝트 실무 수업, Unity 기반 던전 RPG (팀장, 2인)</span></li></ul></div>
         <div class="tl-row"><span class="tl-label">교내 활동</span><ul class="sum-list"><li><time>2024-1</time><span>대학교 성적 장학금</span></li><li><time>2023-2</time><span>대학교 성적 장학금</span></li><li><time>2019-2</time><span>대학교 성적 장학금</span></li><li><time>2023 – 2024</time><span>학과 개발 동아리 임원</span></li><li><time>2025.02 – 2025.03</time><span>학사 행정 지원</span></li></ul></div>
         <div class="tl-row"><span class="tl-label">대외 활동</span><ul class="sum-list"><li><time>2026.08.20</time><span>2026 언리얼 페스트 오프라인 참여</span></li><li><time>2026</time><span>2026 NDC 온라인 참여, 메이플스토리 월드 자체 LLM, 마비노기 모바일 카메라 시스템 설계, AI 시대의 성장 세션</span></li><li><time>2026.04.15, 04.22</time><span>취업 준비 콘서트 일자리 톡톡 : 넷마블, 펄어비스</span></li></ul></div>
@@ -1570,7 +1570,7 @@ const PROJECTS = [
       "DirectX 11과 C++ 기반 자체 엔진으로 던전 앤 파이터를 모작하는 2인 팀 프로젝트입니다. 엔진의 2D 스프라이트 캐릭터 구조와 플레이어 State, 변수 동기화 서버를 맡았습니다.",
       "만든 뒤 바뀌지 않고 누가 써도 같은 값은 리소스로, 캐릭터마다 다르거나 매 프레임 바뀌는 값은 컴포넌트로 나누는 것을 설계 기준으로 삼았습니다. 서로 몰라도 되는 클래스는 모르게 두어, Clip과 재생기는 Action을 모르고 컴포넌트는 json을 모릅니다.",
       "툴이 저장한 json 데이터를 클라이언트가 같은 엔진 코드로 읽고, 클라이언트와 서버는 NetVar로 값을 동기화합니다.",
-      "다음 작업으로 Action에 히트박스와 캔슬 구간 이벤트를 추가하고, 스킬을 State와 (Clip, Action), 행동 패턴의 조합으로 설계하고 있습니다."
+      "다음 작업으로 이펙트 시스템과 편집 툴을 만들고, 브레이커 스킬 State와 세리아의 방, UI 구조 개선을 진행할 예정입니다. 보스를 완성한 뒤에는 미궁 콘텐츠를 중심으로 개발할 계획입니다."
     ],
     "tech": [
       {
@@ -1628,17 +1628,6 @@ const PROJECTS = [
           "처음에는 객체마다 피벗을 다르게 가지려고 컴포넌트로 제작",
           "컴포넌트가 다른 컴포넌트를 소유하는 모양이 되어 리소스로 이동",
           "피벗 보정은 CAvatarParts로 옮기고 시트에는 순수 데이터만 유지"
-        ]
-      },
-      {
-        "name": "ResourceManager 타입 기준 조회",
-        "desc": "리소스를 클래스 타입(type_index)으로 분류하고 Get_Resource<T>(Tag)로 조회합니다.",
-        "media": "",
-        "notion": "https://conscious-sun-4a1.notion.site/43a2ae810b6681c798acf6e66044b5f6",
-        "points": [
-          "호출부의 static_cast 제거",
-          "리소스 종류가 늘 때마다 enum을 추가하던 작업 제거",
-          "엔진이 모르는 Client 클래스도 리소스로 등록 가능"
         ]
       }
     ],
@@ -3381,7 +3370,7 @@ const ROAD = [
   {date:'2022.02', kind:'army', mob:'golem', boss:true, title:'육군 병장 만기 전역', up:['끈기', '책임감'], meta:'2020.08 – 2022.02', desc:'예비군 조교로 복무'},
   {date:'2024 2학기', kind:'school', mob:'mush', title:'프로젝트 실무 수업, Unity 던전 RPG', gain:['Unity', 'C#'], desc:'Unity 기반 던전 RPG를 2인 팀의 팀장으로 제작'},
   {date:'2025.02', kind:'school', mob:'beholder', boss:true, title:'나사렛대학교 졸업', gain:['Python', 'HTML, CSS, JS'], desc:'IT융합학부 컴퓨터소프트웨어학과 졸업, 성적 장학금 3회 (2019-2, 2023-2, 2024-1)'},
-  {date:'2025.03', kind:'edu', mob:'bat', title:'쥬신 게임 아카데미 시작', gain:['C++', 'STL'], desc:'WinAPI, DirectX 9/11, C++ 게임 콘텐츠 제작 과정 (현재 취업 과정 수강 중)'},
+  {date:'2025.03', kind:'edu', mob:'bat', title:'쥬신 게임 아카데미 시작', gain:['C++', 'STL'], desc:'WinAPI, DirectX 9/11, C++ 게임 콘텐츠 제작 과정 (2025.03 – 2026.04)'},
   {date:'2025.07', kind:'project', project:'cuphead', mob:'frog', title:'컵헤드 모작 완성', gain:['Win API (GDI)'], meta:'2025.06.19 – 2025.07.01'},
   {date:'2025.09', kind:'project', project:'wizordum', mob:'skeleton', title:'위조덤 모작 완성', gain:['DirectX 9', 'ImGui', 'JSON', 'Git'], meta:'2025.08 – 2025.09'},
   {date:'2026.01', kind:'project', project:'zelda', mob:'octo', boss:true, title:'젤다의 전설 : 쌍둥이의 모험 완성', gain:['DirectX 11', 'HLSL', 'Assimp', 'FMOD', 'DirectXTex'], up:['C++'], meta:'2025.12.16 – 2026.01.16'},
