@@ -1777,28 +1777,37 @@ function thumbHTML(src, thumb){
   const s = thumb || src;
   return `<span class="r-thumb">${s ? `<canvas data-still="${esc(s)}"></canvas>` : ''}</span>`;
 }
+const stillIO = new IntersectionObserver((ents, obs) => ents.forEach(en => {
+  if(en.isIntersecting){ obs.unobserve(en.target); drawStill(en.target); }
+}), {rootMargin:'100% 0px'});
+// 화면에 가까워진 것만 받음
 function hydrateStills(scope){
-  scope.querySelectorAll('canvas[data-still]').forEach(c => {
-    const src = c.dataset.still; c.removeAttribute('data-still');
-    const draw = (el, w, h) => {
-      c.width = 400; c.height = 250;
-      const g = c.getContext('2d');
-      const sc = Math.max(c.width / w, c.height / h);
-      g.drawImage(el, (c.width - w * sc) / 2, (c.height - h * sc) / 2, w * sc, h * sc);
-      c.classList.add('ready');
-    };
-    if(/\.(mp4|webm)$/i.test(src)){
-      const v = document.createElement('video');
-      // 영상 전체를 받지 않도록 메타데이터만 받고 첫 장면으로 seek 해서 그림
-      v.muted = true; v.preload = 'metadata'; v.playsInline = true;
-      v.addEventListener('loadedmetadata', () => { v.currentTime = 0.01; }, {once:true});
-      v.addEventListener('seeked', () => { draw(v, v.videoWidth, v.videoHeight); v.removeAttribute('src'); v.load(); }, {once:true});
-      v.src = src;
-    } else {
-      const im = new Image();
-      im.onload = () => draw(im, im.naturalWidth, im.naturalHeight);
-      im.src = src;
-    }
+  scope.querySelectorAll('canvas[data-still]').forEach(c => stillIO.observe(c));
+}
+function drawStill(c){
+  const src = c.dataset.still; c.removeAttribute('data-still');
+  const draw = (el, w, h) => {
+    c.width = 400; c.height = 250;
+    const g = c.getContext('2d');
+    const sc = Math.max(c.width / w, c.height / h);
+    g.drawImage(el, (c.width - w * sc) / 2, (c.height - h * sc) / 2, w * sc, h * sc);
+    c.classList.add('ready');
+  };
+  const image = (url, fail) => {
+    const im = new Image();
+    im.onload = () => draw(im, im.naturalWidth, im.naturalHeight);
+    im.onerror = fail;
+    im.src = url;
+  };
+  // make-stills.py로 만든 작은 썸네일을 먼저 쓰고, 없으면 원본에서 그림
+  image('assets/still/' + src.replace(/^assets\//, '').replaceAll('/', '_') + '.webp', () => {
+    if(!/\.(mp4|webm)$/i.test(src)) return image(src, null);
+    const v = document.createElement('video');
+    // 영상 전체를 받지 않도록 메타데이터만 받고 첫 장면으로 seek 해서 그림
+    v.muted = true; v.preload = 'metadata'; v.playsInline = true;
+    v.addEventListener('loadedmetadata', () => { v.currentTime = 0.01; }, {once:true});
+    v.addEventListener('seeked', () => { draw(v, v.videoWidth, v.videoHeight); v.removeAttribute('src'); v.load(); }, {once:true});
+    v.src = src;
   });
 }
 function makeShop({root, label, idle, line, row, preview, previewLabel, open, tabs, keeper}){
@@ -3466,7 +3475,31 @@ const ROAD_ART = {"pal":{"K":"#18202E","k":"#3A4A63","W":"#FFFFFF","G":"#3CC47C"
 
   const GROUND = 30;
   let W = 0, S, F, F2, pts = [], total = 0, nodeLen = [], standLen = [], dirs = [], samples = [];
-  const at = s => paths[0].getPointAtLength(Math.max(0, Math.min(total, s)));
+  // 길이 s인 곳의 좌표: samples 표(6px 간격)에서 꺼내 두 점 사이를 보간
+  const at = s => {
+    s = Math.max(0, Math.min(total, s));
+    const i = Math.min(samples.length - 2, Math.floor(s / 6)), a = samples[i], b = samples[i + 1], t = (s - a.s) / (b.s - a.s);
+    return {x:a.x + (b.x - a.x) * t, y:a.y + (b.y - a.y) * t};
+  };
+  // getPointAtLength는 한 번에 0.25ms씩 걸려 1000번 부르면 화면이 멈춤 → curve와 같은 곡선을 직접 계산
+  function samplePath(P){
+    const out = [{s:0, x:P[0].x, y:P[0].y}];
+    let len = 0, px = P[0].x, py = P[0].y;
+    for(let i = 1; i < P.length; i++){
+      const p0 = P[i - 2] || P[i - 1], p1 = P[i - 1], p = P[i], p3 = P[i + 1] || p;
+      const ax = p1.x + (p.x - p0.x) / 6, ay = p1.y + (p.y - p0.y) / 6, bx = p.x - (p3.x - p1.x) / 6, by = p.y - (p3.y - p1.y) / 6;
+      for(let k = 1; k <= 200; k++){
+        const t = k / 200, u = 1 - t, c0 = u * u * u, c1 = 3 * u * u * t, c2 = 3 * u * t * t, c3 = t * t * t;
+        const x = c0 * p1.x + c1 * ax + c2 * bx + c3 * p.x, y = c0 * p1.y + c1 * ay + c2 * by + c3 * p.y;
+        const d = Math.hypot(x - px, y - py);
+        while(out.length * 6 <= len + d){ const s = out.length * 6, f = (s - len) / d; out.push({s, x:px + (x - px) * f, y:py + (y - py) * f}); }
+        len += d; px = x; py = y;
+      }
+    }
+    if(len > out[out.length - 1].s) out.push({s:len, x:px, y:py});
+    return out;
+  }
+  let shown = false;
   function layout(){
     W = road.clientWidth;
     const narrow = W < 620;
@@ -3478,11 +3511,11 @@ const ROAD_ART = {"pal":{"K":"#18202E","k":"#3A4A63","W":"#FFFFFF","G":"#3CC47C"
     F = {x:fx(.5), y:y + 270};
     F2 = {x:F.x, y:F.y + 150};
     road.style.height = (F.y + 250) + 'px';
+    if(!shown) return;   // 구역이 가까워지기 전에는 높이만 잡아 둠
     const d = curve([S, ...pts, F]);
     paths.forEach(p => p.setAttribute('d', d));
-    total = paths[0].getTotalLength();
-    samples = [];
-    for(let s = 0; s <= total; s += 6){ const q = at(s); samples.push({s, x:q.x, y:q.y}); }
+    samples = samplePath([S, ...pts, F]);
+    total = samples[samples.length - 1].s;
     nodeLen = pts.map(p => samples.reduce((b, q) => Math.hypot(q.x - p.x, q.y - p.y) < Math.hypot(b.x - p.x, b.y - p.y) ? q : b).s);
     standLen = nodeLen.map((L, i) => L - sz(mobs[i].firstChild) / 2 - 34);
     dirs = standLen.map((L, i) => Math.sign(pts[i].x - at(L).x) || 1);   // 용사가 몬스터를 보는 방향
@@ -3535,9 +3568,9 @@ const ROAD_ART = {"pal":{"K":"#18202E","k":"#3A4A63","W":"#FFFFFF","G":"#3CC47C"
   // 바닥: 구역마다 8px 도트 얼룩과 잔점을 깔아 밋밋한 판을 땅처럼 보이게 함
   // 구역 경계: 마지막 구역(숲)은 숲 입구 조금 위부터
   const zoneAt = y => ZONES.find(z => y < (z.to < n ? pts[z.to].y + 110 : Infinity)) || ZONES[ZONES.length - 1];
-  function ground(H, r){
-    const c = bg; c.width = W; c.height = H;
-    const g = c.getContext('2d'), B = 8;
+  // 스레드에서도 쓰므로 바깥 변수를 쓰지 않음. zones: [{end, ground}]
+  function paintGround(g, W, H, zones, r){
+    const B = 8, zoneAt = y => zones.find(z => y < z.end) || zones[zones.length - 1];
     // 1) 바탕: 8px 도트로 칠하고, 구역 경계는 들쭉날쭉하게 섞음
     for(let y = 0; y < H; y += B) for(let x = 0; x < W; x += B){
       g.fillStyle = zoneAt(y + (r() - .5) * 90).ground[0];
@@ -3558,11 +3591,36 @@ const ROAD_ART = {"pal":{"K":"#18202E","k":"#3A4A63","W":"#FFFFFF","G":"#3CC47C"
       g.fillRect(Math.floor(x / 4) * 4, Math.floor(y / 4) * 4, 4, 4);
     }
   }
+  let groundWorker = null, groundJob = 0;
+  if(window.Worker && window.OffscreenCanvas) try {
+    const url = URL.createObjectURL(new Blob([`const rng = ${rng}; ${paintGround}
+      onmessage = ({data:d}) => {
+        const c = new OffscreenCanvas(d.W, d.H);
+        paintGround(c.getContext('2d'), d.W, d.H, d.zones, rng(d.seed));
+        const img = c.transferToImageBitmap();
+        postMessage({job:d.job, img}, [img]);
+      };`], {type:'text/javascript'}));
+    groundWorker = new Worker(url);
+    groundWorker.onmessage = ({data:d}) => {
+      if(d.job === groundJob){ bg.width = d.img.width; bg.height = d.img.height; bg.getContext('2d').drawImage(d.img, 0, 0); }   // 크기가 또 바뀌었으면 옛 그림은 버림
+      d.img.close();
+    };
+  } catch { groundWorker = null; }
+  function ground(H, r, seed){
+    const zones = ZONES.map(z => ({end:z.to < n ? pts[z.to].y + 110 : 1e9, ground:z.ground}));
+    if(groundWorker){
+      groundWorker.postMessage({job:++groundJob, W, H, zones, seed});
+      paintGround({fillRect(){}}, W, H, zones, r);   // 그리지 않고 난수만 같은 만큼 소비해서 소품 배치를 유지
+    } else {
+      bg.width = W; bg.height = H;
+      paintGround(bg.getContext('2d'), W, H, zones, r);
+    }
+  }
   function scenery(boxes, narrow){
     decoLayer.replaceChildren();
-    const r = rng(20260929), taken = [...boxes];
+    const seed = 20260929, r = rng(seed), taken = [...boxes];
     const H = parseFloat(road.style.height);
-    ground(H, r);
+    ground(H, r, seed);
     const hitRoad = (x, y, pad) => samples.some(q => Math.abs(q.y - y) < pad + 20 && Math.hypot(q.x - x, q.y - y) < pad);
     const hitMob = (x, y) => pts.some((p, i) => Math.hypot(p.x - x, p.y - y) < sz(mobs[i].firstChild) / 2 + 50) || Math.hypot(F.x - x, F.y - y) < 130;
     const free = (x, y, w, h) => !taken.some(b => x < b.x + b.w && b.x < x + w && y < b.y + b.h && b.y < y + h);
@@ -3742,11 +3800,16 @@ const ROAD_ART = {"pal":{"K":"#18202E","k":"#3A4A63","W":"#FFFFFF","G":"#3CC47C"
   layout();
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 120); });
   document.fonts && document.fonts.ready.then(layout);
-  if(RM){   // 움직임 줄이기: 모든 격파 장면을 바로 보여주고 용사는 이미 숲으로 들어간 상태
-    mobs.forEach(m => m.remove()); ROAD.forEach((_, i) => makeScene(i)); hero.remove();
-    document.getElementById('roadReset').hidden = true; return;
-  }
-  requestAnimationFrame(tick);
+  // 첫 화면이 멈추지 않도록 이 구역이 가까워졌을 때 배치하고 움직이기 시작
+  new IntersectionObserver((ents, obs) => {
+    if(!ents.some(en => en.isIntersecting)) return;
+    obs.disconnect(); shown = true; layout();
+    if(RM){   // 움직임 줄이기: 모든 격파 장면을 바로 보여주고 용사는 이미 숲으로 들어간 상태
+      mobs.forEach(m => m.remove()); ROAD.forEach((_, i) => makeScene(i)); hero.remove();
+      document.getElementById('roadReset').hidden = true; return;
+    }
+    requestAnimationFrame(tick);
+  }, {rootMargin:'100% 0px'}).observe(road);
 })();
 </script>
 </body>
