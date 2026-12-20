@@ -1560,8 +1560,9 @@ const PROJECTS = [
     ],
     "git": "https://github.com/MinGeonhee/DNF_Project/tree/Min_Branch",
     "youtube": "",
-    "media": "assets/dnf/character-class-diagram.png",
-    "thumb": "assets/dnf/character-class-diagram.png",
+    "video": "assets/dnf/highlight.mp4",
+    "media": "assets/dnf/highlight.mp4",
+    "thumb": "assets/dnf/thumb.webp",
     "overview": [
       "DirectX 11과 C++ 기반 자체 엔진으로 던전 앤 파이터를 모작하는 2인 팀 프로젝트입니다. 엔진의 2D 스프라이트 캐릭터 구조와 플레이어 State, 변수 동기화 서버를 맡았습니다.",
       "만든 뒤 바뀌지 않고 누가 써도 같은 값은 리소스로, 캐릭터마다 다르거나 매 프레임 바뀌는 값은 컴포넌트로 나누는 것을 설계 기준으로 삼았습니다. 서로 몰라도 되는 클래스는 모르게 두어, Clip과 재생기는 Action을 모르고 컴포넌트는 json을 모릅니다.",
@@ -2199,7 +2200,7 @@ const TABS = [
   {key:'contents', label:'주요 콘텐츠'}
 ];
 // 영상 탭은 영상이 있는 프로젝트에만 보이게
-const tabsFor = p => TABS.filter(t => t.key !== 'video' || p.youtube);
+const tabsFor = p => TABS.filter(t => t.key !== 'video' || p.youtube || p.video);
 function itemBodyHTML(it){
   return `
       ${it.desc ? `<p class="item-desc">${esc(it.desc)}</p>` : ''}
@@ -2230,6 +2231,7 @@ function panelHTML(p, key){
     </dl>
     <div class="prose">${(p.overview || []).map(t => `<p>${esc(t)}</p>`).join('')}</div>
     ${p.extraVideo ? `<a class="item-link" href="${esc(p.extraVideo.url)}" target="_blank" rel="noopener">${esc(p.extraVideo.label)}</a>` : ''}`;
+  if(key === 'video' && !p.youtube && p.video) return `<div class="ov-media"><video src="${esc(p.video)}" poster="${esc(p.thumb)}" controls muted loop playsinline preload="metadata"></video></div>`;
   if(key === 'video') return `<div class="yt" data-yt="${esc(p.youtube)}">${p.youtube ? '' : `<div class="ph"><strong>유튜브 영상 ID를 넣어주세요</strong><span>PROJECTS 데이터의 youtube 항목</span></div>`}</div>`;
   if(key === 'tech') return itemsHTML(p.tech);
   if(key === 'contents') return itemsHTML(p.contents);
