@@ -1564,7 +1564,6 @@ const PROJECTS = [
       "label": "플레이어와 보스 1차 멀티 플레이 테스트 영상 보기",
       "url": "https://www.youtube.com/watch?v=0HRNZTQsy-A"
     },
-    "video": "assets/dnf/highlight.mp4",
     "media": "assets/dnf/highlight.mp4",
     "thumb": "assets/dnf/thumb.webp",
     "overview": [
@@ -2204,7 +2203,7 @@ const TABS = [
   {key:'contents', label:'주요 콘텐츠'}
 ];
 // 영상 탭은 영상이 있는 프로젝트에만 보이게
-const tabsFor = p => TABS.filter(t => t.key !== 'video' || p.youtube || p.video);
+const tabsFor = p => TABS.filter(t => t.key !== 'video' || p.youtube);
 function itemBodyHTML(it){
   return `
       ${it.desc ? `<p class="item-desc">${esc(it.desc)}</p>` : ''}
@@ -2235,7 +2234,7 @@ function panelHTML(p, key){
     </dl>
     <div class="prose">${(p.overview || []).map(t => `<p>${esc(t)}</p>`).join('')}</div>
     ${p.extraVideo ? `<a class="item-link" href="${esc(p.extraVideo.url)}" target="_blank" rel="noopener">${esc(p.extraVideo.label)}</a>` : ''}`;
-  if(key === 'video') return `<div class="yt" data-yt="${esc(p.youtube)}">${p.youtube ? '' : `<div class="ph"><strong>유튜브 영상 ID를 넣어주세요</strong><span>PROJECTS 데이터의 youtube 항목</span></div>`}</div>${p.video ? `<div class="ov-media" style="margin-top:16px"><video src="${esc(p.video)}" poster="${esc(p.thumb)}" controls muted loop playsinline preload="metadata"></video></div>` : ''}`;
+  if(key === 'video') return `<div class="yt" data-yt="${esc(p.youtube)}">${p.youtube ? '' : `<div class="ph"><strong>유튜브 영상 ID를 넣어주세요</strong><span>PROJECTS 데이터의 youtube 항목</span></div>`}</div>`;
   if(key === 'tech') return itemsHTML(p.tech);
   if(key === 'contents') return itemsHTML(p.contents);
   if(key === 'tools') return itemsHTML(p.tools);
