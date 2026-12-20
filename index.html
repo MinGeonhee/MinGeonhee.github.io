@@ -577,6 +577,8 @@ main{position:relative;z-index:1}
 .prose h3:first-child{margin-top:0}
 .ov-media.fw{aspect-ratio:auto;background:#fff;margin:6px 0 14px}
 .ov-media.fw img{height:auto;object-fit:contain}
+/* 던파 구조도는 잘리지 않게 전체를 보여 줌 */
+img[src^="assets/dnf/"]{object-fit:contain !important;background:#fff !important}
 .steps-intro{margin:0 0 18px;max-width:44em}
 .steps{list-style:none;margin:0;padding:0;counter-reset:st;display:grid;gap:12px}
 .steps li{counter-increment:st;position:relative;padding:14px 16px 14px 56px;border:2px solid var(--ink);background:#fff}
@@ -692,7 +694,7 @@ main{position:relative;z-index:1}
       <div class="timeline summary">
         <div class="tl-row"><span class="tl-label">학력</span><ul class="sum-list"><li><time>2019.03 – 2025.02</time><span>나사렛대학교 IT융합학부 컴퓨터소프트웨어학과 졸업 (학점 3.5 / 4.5)</span></li></ul></div>
         <div class="tl-row"><span class="tl-label">교육</span><ul class="sum-list"><li><time>2025.03 – 재학 중</time><span>쥬신 게임 아카데미, WinAPI, DirectX 9/11, C++ 게임 콘텐츠 제작 과정, 취업 과정 수강 중</span></li><li><time>2026.07.31</time><span>(MSW) 메이플 월드 크리에이터 온라인 부트캠프 3기 수료</span></li></ul></div>
-        <div class="tl-row"><span class="tl-label">프로젝트</span><ul class="sum-list"><li><time>2026.10 – 2026.11</time><span>CMD 마피아 게임 서버, Winsock TCP, 1인, 서버 권한 게임 로직, 보안 테스트</span></li><li><time>2026.10</time><span>콘솔 채팅 서버, Winsock TCP, 1인, 이벤트 큐 기반 멀티스레드 서버</span></li><li><time>2026.09 – 개발 중</time><span>맞짱 : 미니게임 배틀, MSW (mLua), 2인, 매칭 로직, 미니게임 제작</span></li><li><time>2026.01 – 2026.04</time><span>듀엣 나이트 어비스 모작, DirectX 11 자체 엔진, 6인, 맵 툴, 클라이언트 콘텐츠, 엔진 구조</span></li><li><time>2025.12 – 2026.01</time><span>젤다의 전설 : 쌍둥이의 모험, DirectX 11 자체 엔진, 1인, 엔진 구조, 클라이언트 콘텐츠</span></li><li><time>2025.08 – 2025.09</time><span>위조덤 모작, DirectX 9 자체 엔진, 4인, 맵 툴, 클라이언트 콘텐츠</span></li><li><time>2025.06 – 2025.07</time><span>컵헤드 모작, Win API, 1인, 프레임워크, 콘텐츠</span></li><li><time>2024 2학기</time><span>대학교 프로젝트 실무 수업, Unity 기반 던전 RPG (팀장, 2인)</span></li></ul></div>
+        <div class="tl-row"><span class="tl-label">프로젝트</span><ul class="sum-list"><li><time>2026.12 – 개발 중</time><span>던전 앤 파이터 모작, DirectX 11 자체 엔진, 2인, 캐릭터 구조, 플레이어 State, 변수 동기화 서버</span></li><li><time>2026.10 – 2026.11</time><span>CMD 마피아 게임 서버, Winsock TCP, 1인, 서버 권한 게임 로직, 보안 테스트</span></li><li><time>2026.10</time><span>콘솔 채팅 서버, Winsock TCP, 1인, 이벤트 큐 기반 멀티스레드 서버</span></li><li><time>2026.09 – 개발 중</time><span>맞짱 : 미니게임 배틀, MSW (mLua), 2인, 매칭 로직, 미니게임 제작</span></li><li><time>2026.01 – 2026.04</time><span>듀엣 나이트 어비스 모작, DirectX 11 자체 엔진, 6인, 맵 툴, 클라이언트 콘텐츠, 엔진 구조</span></li><li><time>2025.12 – 2026.01</time><span>젤다의 전설 : 쌍둥이의 모험, DirectX 11 자체 엔진, 1인, 엔진 구조, 클라이언트 콘텐츠</span></li><li><time>2025.08 – 2025.09</time><span>위조덤 모작, DirectX 9 자체 엔진, 4인, 맵 툴, 클라이언트 콘텐츠</span></li><li><time>2025.06 – 2025.07</time><span>컵헤드 모작, Win API, 1인, 프레임워크, 콘텐츠</span></li><li><time>2024 2학기</time><span>대학교 프로젝트 실무 수업, Unity 기반 던전 RPG (팀장, 2인)</span></li></ul></div>
         <div class="tl-row"><span class="tl-label">교내 활동</span><ul class="sum-list"><li><time>2024-1</time><span>대학교 성적 장학금</span></li><li><time>2023-2</time><span>대학교 성적 장학금</span></li><li><time>2019-2</time><span>대학교 성적 장학금</span></li><li><time>2023 – 2024</time><span>학과 개발 동아리 임원</span></li><li><time>2025.02 – 2025.03</time><span>학사 행정 지원</span></li></ul></div>
         <div class="tl-row"><span class="tl-label">대외 활동</span><ul class="sum-list"><li><time>2026.08.20</time><span>2026 언리얼 페스트 오프라인 참여</span></li><li><time>2026</time><span>2026 NDC 온라인 참여, 메이플스토리 월드 자체 LLM, 마비노기 모바일 카메라 시스템 설계, AI 시대의 성장 세션</span></li><li><time>2026.04.15, 04.22</time><span>취업 준비 콘서트 일자리 톡톡 : 넷마블, 펄어비스</span></li></ul></div>
         <div class="tl-row"><span class="tl-label">자격, 병역</span><ul class="sum-list"><li><time>2026.09.09</time><span>2026년 정기 기사 3회 필기 (한국산업인력공단)</span></li><li><time>2020.08 – 2022.02</time><span>육군 병장 만기 전역 (예비군 조교)</span></li><li><time>2019.02</time><span>자동차운전면허 1종 보통</span></li></ul></div>
@@ -1541,6 +1543,125 @@ const PROJECTS = [
     "tools": [],
     "overviewMedia": "",
     "notion": "https://conscious-sun-4a1.notion.site/3f92ae810b66818088fdc6fe6f4df4cf"
+  },
+  {
+    "id": "dnf",
+    "title": "던전 앤 파이터 모작",
+    "sub": "DirectX 11 자체 엔진으로 만드는 2D 액션 게임 모작 (개발 중)",
+    "engine": "DirectX 11",
+    "team": "2인",
+    "period": "2026.12 – 개발 중",
+    "role": "엔진 프레임워크, 클라이언트 콘텐츠, 서버",
+    "tags": [
+      "C++",
+      "DirectX 11 자체엔진",
+      "2D 스프라이트",
+      "변수 동기화 서버"
+    ],
+    "git": "https://github.com/MinGeonhee/DNF_Project/tree/Min_Branch",
+    "youtube": "",
+    "media": "assets/dnf/character-class-diagram.png",
+    "thumb": "assets/dnf/character-class-diagram.png",
+    "overview": [
+      "DirectX 11과 C++ 기반 자체 엔진으로 던전 앤 파이터를 모작하는 2인 팀 프로젝트입니다. 엔진의 2D 스프라이트 캐릭터 구조와 플레이어 State, 변수 동기화 서버를 맡았습니다.",
+      "만든 뒤 바뀌지 않고 누가 써도 같은 값은 리소스로, 캐릭터마다 다르거나 매 프레임 바뀌는 값은 컴포넌트로 나누는 것을 설계 기준으로 삼았습니다. 서로 몰라도 되는 클래스는 모르게 두어, Clip과 재생기는 Action을 모르고 컴포넌트는 json을 모릅니다.",
+      "툴이 저장한 json 데이터를 클라이언트가 같은 엔진 코드로 읽고, 클라이언트와 서버는 NetVar로 값을 동기화합니다.",
+      "다음 작업으로 Action에 히트박스와 캔슬 구간 이벤트를 추가하고, 스킬을 State와 (Clip, Action), 행동 패턴의 조합으로 설계하고 있습니다."
+    ],
+    "tech": [
+      {
+        "name": "아바타 레이어 캐릭터",
+        "desc": "CAvatar 컴포넌트 하나가 모든 파츠를 갖고 깊이 순서대로 그리는 캐릭터 구조입니다. 재생기를 캐릭터에 하나만 두어 모든 파츠가 같은 프레임 번호를 보므로 몸과 옷의 동작이 어긋나지 않습니다.",
+        "media": "assets/dnf/character-class-diagram.png",
+        "notion": "https://conscious-sun-4a1.notion.site/43a2ae810b6681c798acf6e66044b5f6",
+        "intent": "부위마다 게임 오브젝트를 붙이던 구조에서는, 코트 뒷자락은 몸 뒤에 앞섶은 몸 앞에 그려야 하는 것처럼 그리는 순서가 부위를 넘나드는 경우를 처리하기 어려웠습니다.",
+        "points": [
+          "부위별 map은 갈아입힐 때 찾는 용도, 깊이 순 vector는 그릴 때 도는 용도",
+          "깊이 순 정렬은 옷이 바뀔 때만 다시 수행",
+          "캐릭터는 컴포넌트의 조합이고, 각 컴포넌트가 공유 리소스를 참조"
+        ]
+      },
+      {
+        "name": "객체별 State 복제",
+        "desc": "State 머신을 Clone할 때 State도 함께 복제해 객체마다 자기 State를 갖게 했습니다. 바뀌지 않는 Clip과 시트는 공유하고, 객체마다 바뀌는 State는 복사합니다.",
+        "media": "assets/dnf/state-class-diagram.png",
+        "notion": "https://conscious-sun-4a1.notion.site/43a2ae810b6681c798acf6e66044b5f6",
+        "intent": "처음에는 프로토타입의 State를 모든 객체가 공유해, 몬스터 여러 마리가 같은 State를 쓰면 타이머, 콤보 단계 같은 멤버 변수가 서로 섞이는 구조였습니다.",
+        "points": [
+          "전환은 요청만 쌓아 두고 다음 Pre_Update에서 처리",
+          "Enter나 Exit 안에서 다시 전환을 요청해도 처리 도중에 끼어들지 않음",
+          "입력을 아는 것은 Client의 CPlayerState부터이고, 그 위는 엔진에 위치"
+        ]
+      },
+      {
+        "name": "변수 동기화 (NetVar)",
+        "desc": "이름으로 등록한 변수를 그대로 쓰면 바뀐 값만 전송되는 동기화 구조입니다. 동기화할 값마다 패킷을 새로 만들지 않아도 됩니다.",
+        "media": "assets/dnf/system-overview.png",
+        "notion": "https://conscious-sun-4a1.notion.site/43a2ae810b6681c798acf6e66044b5f6",
+        "points": [
+          "NetVar<T>는 대입할 때 값이 실제로 달라진 경우에만 dirty 표시",
+          "CNetworkManager가 Pre_Update에서 받은 값을 적용하고, Late_Update에서 바뀐 값만 모아 전송",
+          "저장소는 엔진이 하나만 소유해, 정적 라이브러리를 DLL과 EXE가 함께 링크해도 값이 둘로 갈라지지 않음"
+        ]
+      },
+      {
+        "name": "Clip과 Action 분리",
+        "desc": "Clip은 무엇을 재생할지(프레임 나열), Action은 어떻게 재생할지(속도, 칸별 시간)를 담습니다. 같은 동작을 속도만 바꿔 다른 스킬로 쓸 수 있습니다.",
+        "media": "assets/dnf/frame-flow.png",
+        "notion": "https://conscious-sun-4a1.notion.site/43a2ae810b6681c798acf6e66044b5f6",
+        "points": [
+          "둘은 서로를 모르고, State가 이름으로 짝지어 사용",
+          "재생기에는 숫자만 넘겨, 나중에 Action에 히트박스나 캔슬 이벤트가 들어가도 재생기는 그대로 유지",
+          "State가 먼저 돌아 이번 프레임에 바꾼 속도와 동작이 바로 반영"
+        ]
+      },
+      {
+        "name": "SpriteSheet 리소스 구조",
+        "desc": "프레임 번호로 텍스처의 어느 영역을 어디에 그릴지 알려 주는 표입니다. 캐릭터가 늘어도 프레임 표와 텍스처는 하나이고, 같은 시트를 캐릭터마다 다른 기준점으로 그릴 수 있습니다.",
+        "media": "",
+        "notion": "https://conscious-sun-4a1.notion.site/43a2ae810b6681c798acf6e66044b5f6",
+        "points": [
+          "처음에는 객체마다 피벗을 다르게 가지려고 컴포넌트로 제작",
+          "컴포넌트가 다른 컴포넌트를 소유하는 모양이 되어 리소스로 이동",
+          "피벗 보정은 CAvatarParts로 옮기고 시트에는 순수 데이터만 유지"
+        ]
+      },
+      {
+        "name": "ResourceManager 타입 기준 조회",
+        "desc": "리소스를 클래스 타입(type_index)으로 분류하고 Get_Resource<T>(Tag)로 조회합니다.",
+        "media": "",
+        "notion": "https://conscious-sun-4a1.notion.site/43a2ae810b6681c798acf6e66044b5f6",
+        "points": [
+          "호출부의 static_cast 제거",
+          "리소스 종류가 늘 때마다 enum을 추가하던 작업 제거",
+          "엔진이 모르는 Client 클래스도 리소스로 등록 가능"
+        ]
+      }
+    ],
+    "contents": [
+      {
+        "name": "플레이어 State와 이동",
+        "desc": "Idle, Walk, Run, Jump, Attack을 구현했습니다. State는 공용으로 두고 직업마다 다른 (Clip, Action) 목록만 넘겨, 직업이 늘어도 State 클래스를 상속해 늘리지 않습니다.",
+        "media": "assets/dnf/state-class-diagram.png",
+        "notion": "https://conscious-sun-4a1.notion.site/43a2ae810b6681c798acf6e66044b5f6",
+        "points": [
+          "Idle : 기본 대기를 반복하다가 가끔 다른 대기 동작을 섞음",
+          "Jump : 준비, 상승, 하강, 착지 네 단계로 나누고 단계마다 Clip 재생",
+          "Attack : 재생 중에 X를 누르면 다음 타로 이어지는 평타, 목록의 순서가 곧 타수",
+          "화면 y는 바닥의 깊이이기도 해서, 높이와 중력은 CMovement로 분리하고 그릴 때만 더함"
+        ]
+      }
+    ],
+    "tools": [
+      {
+        "name": "캐릭터, 애니메이션 편집 툴",
+        "desc": "아바타 레이어, 그리는 순서, 피벗을 편집하는 Character 탭과 Clip, Action을 편집하고 저장하는 Animation 탭입니다. 엔진은 구조 설계에 시간을 쓰고, 툴은 AI를 활용해 빨리 쓸 수 있게 만드는 것을 우선했습니다.",
+        "media": "assets/dnf/tool-data-flow.png",
+        "notion": "https://conscious-sun-4a1.notion.site/43a2ae810b6681c798acf6e66044b5f6"
+      }
+    ],
+    "overviewMedia": "assets/dnf/system-overview.png",
+    "notion": "https://conscious-sun-4a1.notion.site/43a2ae810b6681c798acf6e66044b5f6"
   }
 ];
 
@@ -1836,6 +1957,15 @@ function projectLine(p){
 // 툴 목록은 각 프로젝트 데이터의 tools 에서 자동으로 모음
 /* 툴 상세 내용 (Notion 툴 페이지 기준). 툴 이름으로 연결됩니다 */
 const TOOL_DETAILS = {
+  "캐릭터, 애니메이션 편집 툴": {
+    "form": "캐릭터 데이터 편집 툴",
+    "goal": [
+      "엔진은 구조 설계에 시간을 쓰고, 툴은 AI를 활용해 빨리 쓸 수 있게 만드는 것을 우선했습니다.",
+      "Character 탭에서 아바타 레이어, 그리는 순서, 피벗을 편집하고, Animation 탭에서 Clip과 Action을 편집하고 저장합니다.",
+      "저장과 읽기, 프레임 위치 계산은 엔진 클래스를 그대로 사용해 툴과 게임의 데이터가 어긋나지 않게 했습니다.",
+      "툴의 기본 틀과 Animation 탭의 바탕, Simulation, Map 탭은 팀원이 작업했습니다."
+    ]
+  },
   "게임 컨텐츠 제작 툴": {
     "youtube": "cp50DQF3Ngw",
     "form": "맵, 콘텐츠 제작 툴",
@@ -2068,8 +2198,8 @@ const TABS = [
   {key:'tech', label:'사용 기술'},
   {key:'contents', label:'주요 콘텐츠'}
 ];
-// 툴 탭은 툴이 있는 프로젝트에만 보이게
-const tabsFor = p => TABS.filter(t => t.key !== 'tools' || (p.tools && p.tools.length));
+// 영상 탭은 영상이 있는 프로젝트에만 보이게
+const tabsFor = p => TABS.filter(t => t.key !== 'video' || p.youtube);
 function itemBodyHTML(it){
   return `
       ${it.desc ? `<p class="item-desc">${esc(it.desc)}</p>` : ''}
@@ -2110,7 +2240,7 @@ function stepsHTML(list){
 }
 function projectEntry(p){
   return {title:p.title, sub:p.sub, tags:p.tags, git:p.git, card:p,
-    notion:p.notion, tabs: TABS.map(t => ({key:t.key, label:t.label, html:() => panelHTML(p, t.key)}))};
+    notion:p.notion, tabs: tabsFor(p).map(t => ({key:t.key, label:t.label, html:() => panelHTML(p, t.key)}))};
 }
 function toolEntry(t){
   const facts = `<dl class="facts">
@@ -2949,7 +3079,15 @@ const SKILLS = [
     "name": "멀티 카메라 렌더링 리팩토링",
     "cat": "AI 활용",
     "project": "zelda",
-    "desc": "기존 구조를 선택한 근거부터 다시 검증하며 리팩토링했습니다. AI는 반대 논거를 만들고 측정 후 버릴 코드를 작성하는 데만 쓰고, 설계 판단과 측정 설계는 직접 했습니다.",
+    "desc": "화면 오버레이를 지원하기 위해, 기존 구조를 선택한 근거부터 다시 검증하며 리팩토링했습니다. AI에는 반대 논거, 리팩토링 대안, 측정용 임시 코드를 맡기고, 측정 설계와 최종 판단은 직접 했습니다.",
+    "intent": "공용 MRT와 Depth Buffer를 쓰는 구조라 카메라 화면을 다른 카메라 화면 위에 겹쳐 그릴 수 없었습니다. 기존 구조를 유지하는 A안과 카메라별로 렌더링하는 B안을 모두 만들어 GPU 시간을 비교했습니다.",
+    "points": [
+      "AI가 비어 있다고 한 Depth 타겟 채널이 이미 사용 중인 것을 찾아 바로잡고, 카메라 개수에 상한이 생기는 단일 패스 제안은 거절",
+      "화면 분할은 두 안이 비슷했지만(2분할 1.58ms / 1.59ms), 화면이 겹치면 B안이 느려지는 것을 확인",
+      "가려질 영역의 조명을 CPU에서 미리 제외해 B안의 겹침 100%를 3.13ms에서 1.75ms로 약 44% 단축 (A안 1.76ms)",
+      "성능이 비슷해진 뒤 SSAO, Bloom 같은 후처리를 추가하기 쉬운 B안을 최종 선택",
+      "측정 조건 : 별도 측정 프로그램, 1280×720, Point Light 50개, 10회 측정의 중앙값"
+    ],
     "media": "assets/skills/ai-multi-camera-refactor.png"
   },
   {
@@ -2958,6 +3096,20 @@ const SKILLS = [
     "project": "zelda",
     "desc": "DirectX 11 자체 엔진을 모바일에서도 구동할 수 있는지 시험했습니다. Diligent Engine과 Vulkan 직접 연동 방식을 AI로 비교하고 교차 검증한 뒤, 방향은 직접 정해 단계별로 구현했습니다.",
     "media": "assets/skills/ai-mobile-port.png"
+  },
+  {
+    "name": "던파 모작 편집 툴 제작",
+    "cat": "AI 활용",
+    "project": "dnf",
+    "desc": "캐릭터와 애니메이션 편집 툴을 AI를 활용해 제작했습니다. 엔진은 구조 설계에 시간을 쓰고, 툴은 빨리 쓸 수 있게 만드는 것을 우선했습니다.",
+    "media": "assets/dnf/tool-data-flow.png",
+    "notion": "https://conscious-sun-4a1.notion.site/43a2ae810b6681c798acf6e66044b5f6",
+    "points": [
+      "Character : 아바타 레이어, 그리는 순서, 피벗 편집",
+      "Animation : Clip과 Action 편집, 저장",
+      "저장과 읽기, 프레임 위치 계산은 엔진 클래스를 그대로 사용해 툴과 게임의 데이터를 일치",
+      "툴의 기본 틀과 Animation 탭의 바탕, Simulation, Map 탭은 팀원이 작업"
+    ]
   }
 ];
 
@@ -3107,7 +3259,7 @@ const STACK = [
     {n:'Constant Buffer', d:['카메라, 조명, Material 등 렌더링 데이터를 구조체 단위로 GPU에 전달하고 관리']},
     {n:'Deferred Shader', d:['G-Buffer 기반 Deferred Rendering 구현', '다수 광원 처리 시 연산 비용을 줄이는 Deferred Lighting 구조 적용']}]},
   {name:'그래픽스, 엔진', items:[
-    {n:'DirectX 11', d:['Vertex / Pixel Shader, Constant Buffer를 활용한 Shader 기반 렌더링 파이프라인 학습', 'FBX 모델 파싱과 Bone 계층 구조로 3D Model 및 Animation Rendering 시스템 구현', '개인 프로젝트: Viewport 기반 멀티 카메라 렌더링으로 분할 화면 구현', '팀 프로젝트: 자체 엔진 기반 맵 툴, 클라이언트 콘텐츠, Texture Splatting 지형 렌더링']},
+    {n:'DirectX 11', d:['Vertex / Pixel Shader, Constant Buffer를 활용한 Shader 기반 렌더링 파이프라인 학습', 'FBX 모델 파싱과 Bone 계층 구조로 3D Model 및 Animation Rendering 시스템 구현', '개인 프로젝트: Viewport 기반 멀티 카메라 렌더링으로 분할 화면 구현', '팀 프로젝트: 자체 엔진 기반 맵 툴, 클라이언트 콘텐츠, Texture Splatting 지형 렌더링', '던전 앤 파이터 모작(개발 중): 2D 스프라이트 캐릭터, 아바타 레이어, 플레이어 State 구현']},
     {n:'DirectX 9', d:['고정 렌더링 파이프라인과 Local → World → View → Projection → Viewport → Screen 변환 과정 이해', '팀 프로젝트에서 Tile / Cube Mesh 구현, 스프라이트 시트 UV로 Texture Mapping']},
     {n:'Win API', d:['GDI+ 2D 디펜스 게임(개인 학습), GDI 컵헤드 모작', 'GDI 2D 스프라이트 렌더링과 Double Buffering으로 CPU 렌더링 원리 학습']},
     {n:'Unity', d:['2D 탑다운 액션 RPG: 이동, 몬스터 전투, 퀘스트, 던전, 보스 콘텐츠 구현', 'Scene, Prefab, Rigid Body, UI Canvas 활용과 C# 코드 작성']},
@@ -3166,7 +3318,7 @@ const STACK = [
     {n:'JSON', d:['툴 데이터 저장, 로딩, 설정 데이터 관리, 파싱한 데이터로 객체 생성']},
     {n:'ImGui', d:['맵 툴, 이펙트 툴 등 Editor UI를 빠르게 구성해 Object 생성, 수정, 삭제와 툴 기능 제어']}]},
   {name:'네트워크', items:[
-    {n:'Winsock (TCP)', d:['Winsock TCP 기반 1:N 콘솔 채팅 서버 / 클라이언트 제작, 외부 PC 접속 테스트', '마피아 게임 서버에서 소켓, 주소를 클래스로 감싼 정적 라이브러리(NetLib) 제작', '헤더(타입+길이)를 먼저 받고 길이만큼 본문을 받아 TCP 메시지 경계 처리', '마피아 서버에서 모든 요청을 서버가 다시 판정하고, 조작 패킷 14종, 메모리 검색으로 직접 공격해 검증']},
+    {n:'Winsock (TCP)', d:['Winsock TCP 기반 1:N 콘솔 채팅 서버 / 클라이언트 제작, 외부 PC 접속 테스트', '마피아 게임 서버에서 소켓, 주소를 클래스로 감싼 정적 라이브러리(NetLib) 제작', '헤더(타입+길이)를 먼저 받고 길이만큼 본문을 받아 TCP 메시지 경계 처리', '마피아 서버에서 모든 요청을 서버가 다시 판정하고, 조작 패킷 14종, 메모리 검색으로 직접 공격해 검증', '던전 앤 파이터 모작에서 바뀐 값만 전송하는 변수 동기화(NetVar)와 중계 서버 제작']},
     {n:'Multi Thread', d:['Accept 스레드와 클라이언트별 수신 스레드를 두고, 받은 내용은 이벤트 큐로 main 스레드에 전달', 'mutex로 보호하는 지점을 이벤트 큐 하나로 제한하고 공유 데이터는 main 스레드에서만 수정', '연결이 끊긴 수신 스레드는 main 스레드에서 join']},
     {n:'Smart Pointer', d:['소켓, 클라이언트 객체를 unique_ptr로 관리하고 소유권 이동은 std::move로 명시', '팩토리가 unique_ptr을 반환해 해제 경로를 소유자 하나로 고정']}]},
   {name:'협업, AI', items:[
@@ -3176,7 +3328,7 @@ const STACK = [
     {n:'Jira', d:['팀 프로젝트 일정 관리, 이슈 추적']},
     {n:'Figma', d:['Notion에서 정리한 문서 시각화']},
     {n:'Google Drive', d:['팀 프로젝트 리소스 관리']},
-    {n:'Claude', d:['멀티 카메라 렌더링 구조를 화면 오버레이가 가능한 구조로 리팩터링할 때 도구로 활용', 'MSW 엔진 MCP 연동, mLua 구현 보조 및 검토']},
+    {n:'Claude', d:['멀티 카메라 렌더링 구조를 화면 오버레이가 가능한 구조로 리팩터링할 때 반대 논거, 대안 검토, 측정용 코드 작성에 활용', 'MSW 엔진 MCP 연동, mLua 구현 보조 및 검토']},
     {n:'Codex', d:['DirectX 11 자체 엔진의 모바일 연동 진행', 'Diligent 라이브러리로 안드로이드 APK 추출 후 실행 성공']}]}
 ];
 (() => {
@@ -3234,7 +3386,8 @@ const ROAD = [
   {date:'2026.09', kind:'project', project:'msw', mob:'mimic', title:'맞짱 : 미니게임 배틀 개발 시작', gain:['Claude', 'Codex'], up:['mLua'], meta:'2026.09 – 개발 중'},
   {date:'2026.09', kind:'cert', mob:'wolf', title:'2026년 정기 기사 3회 필기', up:['CS 기초'], desc:'한국산업인력공단'},
   {date:'2026.10', kind:'project', mob:'slime', title:'콘솔 채팅 서버 완성', gain:['Winsock', 'TCP/IP', 'Multi Thread'], desc:'Winsock TCP 기반 1:N 채팅 서버, Accept / 수신 스레드와 이벤트 큐로 네트워크와 로직 처리를 분리'},
-  {date:'2026.10', kind:'project', project:'mafia', mob:'bat', title:'CMD 마피아 게임 서버', gain:['Smart Pointer'], up:['Winsock', 'Multi Thread'], meta:'2026.10 – 2026.11'}
+  {date:'2026.10', kind:'project', project:'mafia', mob:'bat', title:'CMD 마피아 게임 서버', gain:['Smart Pointer'], up:['Winsock', 'Multi Thread'], meta:'2026.10 – 2026.11'},
+  {date:'2026.12', kind:'project', project:'dnf', mob:'skeleton', title:'던전 앤 파이터 모작 개발 시작', up:['DirectX 11', 'Winsock'], meta:'2026.12 – 개발 중'}
 ];
 // 이력 길 전용 도트(몬스터, 용사, 풍경). 한 글자 = 한 칸, pal 색으로 칠함
 const ROAD_ART = {"pal":{"K":"#18202E","k":"#3A4A63","W":"#FFFFFF","G":"#3CC47C","g":"#23915A","h":"#9BE8B4","B":"#2B50D9","b":"#1B338F","l":"#9BB3FF","R":"#F0483E","r":"#A82A22","p":"#FFB0A3","Y":"#FFD23F","y":"#D99A0B","O":"#FF8A2B","P":"#8B5CF6","q":"#5634B0","v":"#C9B6FF","S":"#D4DBE6","s":"#98A3B6","M":"#5F6B7E","N":"#8B5A2B","n":"#5A3714","T":"#D9A86C","E":"#EFE6CF","F":"#F6C9A0","C":"#6FC6E8","c":"#3C8FB8"},"mobs":{"slime":{"name":"초록 슬라임","map":["................","......KKKK......","....KKhhhGKK....","...KhhGGGGGGK...","..KhGGGGGGGGGK..","..KGGGGGGGGGGK..",".KGGGWKGGGWKGGK.",".KGGGKKGGGKKGGK.",".KGGGGGGGGGGGGK.",".KGGGGGKKGGGGgK.",".KgGGGGGGGGGGgK.","..KggggggggggK..","...KKKKKKKKKK..."]},"mush":{"name":"독버섯","map":[".....KKKKKK.....","...KKRRRRRRKK...","..KRRWWRRRRRRK..",".KRRWWWRRRWWRRK.",".KRRRWRRRRWWRRK.","KRRRRRRRWRRRRRRK","KrrRRRRRRRRRRrrK",".KKrrrrrrrrrrKK.","...KTTTTTTTTK...","...KTKKTTKKTK...","...KTKWTTKWTK...","...KTTTTTTTTK...","...KTTKKKKTTK...","....KTTTTTTK....","...KnnK..KnnK...","...KKKK..KKKK..."]},"bat":{"name":"동굴 박쥐","map":["K..............K","KK....K..K....KK","KqK...KKKK...KqK","KqqK.KPPPPK.KqqK","KqPqKPPPPPPKqPqK","KqPPqPWKPWKPqPPK",".KqPPPPPPPPPPPK.","..KqPPPWPWPPqK..","...KqqPPPPqqK...","....KK.KK.KK...."]},"frog":{"name":"식인 꽃","map":["....KKK..KKK....","...KRRRKKRRRK...","..KRRpRRRRpRRK..","..KRpKKKKKKpRK..",".KRRKYYYYYYKRRK.",".KRRKYKYYKYKRRK.",".KRRKYYYYYYKRRK.","..KRKYWKKWYKRK..","..KRRKYYYYKRRK..","...KRRKKKKRRK...","....KKKggKKK....",".KK....Kg......K","KGGK...Kg...KKGK",".KGGK..KgK.KGGK.","..KGGKKKgKKGGK..","...KKKKKKKKKK..."]},"skeleton":{"name":"해골 전사","map":[".....KKKKK......","....KEEEEEK.....","...KEEEEEEEK....","...KEKKEKKEK....","...KEKKEKKEK....","...KEEEKEEEK..K.","....KEKEKEK..KsK",".....KKKKK..KsK.","...KKEKEKEKKsK..","..KEKEEEEEKEK...","..KEKKEEEKKyK...","...K.KEEEK.KK...",".....KEKEK......","....KEK.KEK.....","....KEK.KEK.....","...KKK...KKK...."]},"ghost":{"name":"떠도는 유령","map":[".....KKKKKK.....","...KKvvvvvvKK...","..KvvWWvvvvvvK..",".KvvWWvvvvvvvvK.",".KvvvvvvvvvvvvK.","KvvvKKvvvvKKvvvK","KvvvKKvvvvKKvvvK","KvvvvvvvvvvvvvvK","KvvvvvvKKvvvvvvK","KvvvvvKPPKvvvvvK","KvvvvvvKKvvvvvvK","KvvvvvvvvvvvvvvK","KvvKvvvKKvvvKvvK","KvK.KvK..KvK.KvK",".K...K....K...K."]},"mimic":{"name":"미믹 상자","map":["..KKKKKKKKKKKK..",".KNNNNNNNNNNNNK.","KNTTNNNNNNNNTTNK","KNNNNNYYYYNNNNNK","KKKKKKYKKYKKKKKK","KWKWKWKWKWKWKWKK","KRRRRRRRRRRRRRRK","KRRRRpRRRRRRRRRK","KWKWKWKWKWKWKWKK","KKKKKKKKKKKKKKKK","KNNNNNNYYNNNNNNK","KNTTNNNYYNNNTTNK","KNNNNNNNNNNNNNNK",".KKKKKKKKKKKKKK."]},"wolf":{"name":"잿빛 늑대","map":["..K.K...........",".KsKsK..........",".KssssK.........","KsWKsssK........","KssssssKKKKKKK..","KKKsssssssssssKK","..KsssssssssMssK","..KsSSsssssssMsK","..KsSSssssssssK.","...KsssKKKKsssK.","...KsK.K..KsKsK.","...KsK....KsK.K.","..KKKK...KKKK..."]},"golem":{"name":"바위 골렘","map":[".......KKKKKK.......",".....KKssssssKK.....","....KssSSsssssMK....","....KsSKYssKYssK....","....KsssssssssMK....","..KKKKsMMssMMsKKKK..",".KssSsKKKKKKKKsSssK.","KsSSsssssGsssssSSssK","KsSsssssGGsssssssMsK","KssssKsssssssKssssMK","KsssK.KsssssK.KsssMK",".KssK.KsSsssK.KssMK.",".KMMK.KssssMK.KMMK..","..KK.KsssKsssK.KK...",".....KssK.KssK......","....KsSsK.KsSsK.....","....KMMMK.KMMMK.....","....KKKKK.KKKKK....."]},"beholder":{"name":"거대 눈알","map":["..K....K...K....K...",".KqK..KqK.KqK..KqK..","..Kq..Kq...qK..qK...","...KqqKKKKKKKqqK....","....KPPPPPPPPPK.....","...KPPvvPPPPPPPK....","..KPPvWWWWWWWPPPK...","..KPvWWWWWWWWWPPK...",".KPPWWWBBBBWWWWPPK..",".KPPWWBBKKBBWWWPPK..",".KPPWWBKKKKBWWWPPK..",".KPPWWBBKKBBWWWPPK..",".KPPWWWBBBBWWWWPPK..","..KPPWWWWWWWWWPPK...","..KPPPWWWWWWWPPPK...","...KqPPPPPPPPPqK....","....KqKWKWKWKqK.....",".....KKKKKKKKK......"]},"octo":{"name":"바다 문어","map":["......KKKKKKK.......","....KKRRRRRRRKK.....","...KRRpRRRRRRRRK....","..KRRppRRRRRRRRRK...","..KRRRRRRRRRRRRRK...",".KRRRWWKRRRWWKRRRK..",".KRRRWKKRRRWKKRRRK..",".KRRRRRRRRRRRRRRRK..",".KRRRRRRKKKRRRRRRK..","..KRRRRKrrrKRRRRK...","..KrRRRRKKKRRRRrK...",".KrKRrRRRRRRRrRKrK..","KrK.KrKrRRRrKrK.KrK.","KrK.KrKKrRrKKrK.KrK.",".KrKKrK.KrK.KrKKrK..","..KK.KK..K..KK.KK...","....................","...................."]},"dragon":{"name":"붉은 드래곤","map":["..........................K.....",".........................KrK....","..KK....................KrrK....",".KrrKK.................KrRrK....",".KrRRrKK..............KrRRrK.KK.","..KrRRRrKK..........KKrRRRrKKrK.","..KrRRRRRrKK.......KrRRRRRRrrK..","...KrRRRRRRrK.....KrRRKRRRRRK...","...KrRRRRRRRrK...KrRRKYKRRRRRKK.","....KrRRRRRRRrK..KRRRKKKRRRRRRRK","....KrRRRRRRRRrKKRRRRRRRRRRKKKK.",".....KrRRRRRRRRrKRRRRRRRRRRK....",".....KrRRRRRRRRRrRRRRRRRWKWK....","......KrrRRRRRRRRRRRRRRKK.K.....",".......KKrrRRRRRRRRRRRRK........",".........KKRRRRRRRRRRRRK........","........KRRRYYYYYYRRRRRRK.......",".......KRRRYYYYYYYYRRRRRK.......","......KRRRRYYYYYYYYRRRRRRK......",".....KRRKRRYYYYYYYRRRKRRRK......",".KKKKRRK.KRRYYYYYRRRK.KRRK......","KrrrrRK..KRRRRRRRRRK...KRRK.....",".KKrrK..KRRK.KKK.KRRK..KWKWK....","...KK...KWKWK....KWKWK..KKK.....","........KKKK......KKKK.........."]}},"hero":{"walk1":["......KKK.......",".....KRRRK...K..","....KKKRKKK.KWK.","...KSSSSSSSKKSK.","..KSWSSSSSSSKSK.","..KSKKKKKKKSKSK.","..KSSSSSSSSSKSK.","...KSSSSSSSKKSK.","..KKBBBBBBBKYYYK",".KFKBBYYBBBKFyK.",".KKBBBBBBBBBKyK.","..KBBBBBBBBBKKK.","..KbbbKKKbbbK...","..KMMK...KMMK...","..KMMK...KMMK...",".KnnnK...KnnnK.."],"walk2":["......KKK.......",".....KRRRK...K..","....KKKRKKK.KWK.","...KSSSSSSSKKSK.","..KSWSSSSSSSKSK.","..KSKKKKKKKSKSK.","..KSSSSSSSSSKSK.","...KSSSSSSSKKSK.","..KKBBBBBBBKYYYK",".KFKBBYYBBBKFyK.",".KKBBBBBBBBBKyK.","..KBBBBBBBBBKKK.","..KbbbbbbbbbK...","...KMMKKMMK.....","...KMMKKMMK.....","..KnnnKKnnnK...."],"atk":["......KKK.............",".....KRRRK............","....KKKRKKK...........","...KSSSSSSSK..........","..KSWSSSSSSSK.........","..KSKKKKKKKSK.........","..KSSSSSSSSSK...l.....","...KSSSSSSSK....ll....","..KKBBBBBBBKK.KKKKKKKK",".KFKBBYYBBBKFYSSSSSSWK",".KKBBBBBBBBBKKKKKKKKKK","..KBBBBBBBBBK.........","..KbbbKKKbbbK.........",".KMMK.....KMMK........",".KMMK.....KMMK........","KnnnK.....KnnnK......."]},"deco":{"flowerR":["..K..",".KRK.","KRYRK",".KRK.","..g..",".gg.."],"flowerY":["..K..",".KYK.","KYWYK",".KYK.","..g..","..gg."],"flowerP":["..K..",".KvK.","KvYvK",".KvK.","..g..",".gg.."],"grass":["g..g.g","gg.gg.","ggggg.","hgghgg"],"grass2":[".g..g..",".gg.g.g","ggghggg"],"rock":["..KKKK..",".KSSSsK.","KSSsssMK","KsssssMK",".KKKKKK."],"rock2":[".KKK..",".KSsK.","KSssMK","KKKKKK"],"bush":["...KKKK...","..KGGhGK..",".KGhGGGGK.","KGGGGGGgGK","KgGGgGGGgK",".KKKKKKKK."],"pine":["...K...","..KgK..","..KGK..",".KgGgK.",".KGGGK.","KgGhGgK","KGGGGGK",".KKnKK.","...n..."],"tree":["...KKKK...","..KGGhGK..",".KGhGGGGK.","KGGGGGgGGK","KgGGGGGGgK",".KgGGgGgK.","..KKnnKK..","....nn....","....nn....","...KnnK..."],"deadtree":["..K...K.",".KnK.KnK","..KnKnK.","...KnK..","...KnK..","..KnnnK.","..KKKKK."],"mushS":[".KKK.","KRWRK","KKKKK",".KTK.",".KKK."],"fence":["K...K...K","N...N...N","NNNNNNNNN","N...N...N","NNNNNNNNN","N...N...N"],"sign":["KKKKKKK","KTTTTTK","KTKKKTK","KTTTTTK","KKKKKKK","...n...","...n..."],"bones":["E....E","KE..EK",".KEEK.",".KEEK.","KE..EK","E....E"],"lava":["..KKK...","KKRORKKK","KROYORRK","KKRRRKKK"],"pond":["....KKKKKK....","..KKCCCCCCKK..",".KCCClCCCCCCK.","KCCCCCCCClCCCK","KcCCCCCCCCCCcK",".KccCCCCCCccK.","..KKccccccKK..","....KKKKKK...."],"tent":["....K....","...KRK...","..KRrRK..",".KRrRRRK.","KRRrKRRRK","KKKKKKKKK"],"house":["....KKKK....","...KrrrrK...","..KrRRRRrK..",".KrRRRRRRrK.","KKKKKKKKKKKK",".KTTTTTTTTK.",".KTKCKTTKKK.",".KTKKKTTKnK.",".KTTTTTTKnK.",".KKKKKKKKKK."],"chest":[".KKKKKK.","KNYNNYNK","KKKYYKKK","KNNYYNNK","KKKKKKKK"],"torch":["..O..",".OYO.",".KRK.","..n..","..n..","..n.."],"castle":["K.K.K....K.K.K","KSKSK....KSKSK","KSSSKKKKKKSSSK","KSSSSSSSSSSSSK","KSKSSSSSSSSKSK","KSSSSSKKSSSSSK","KSSSSKnnKSSSSK","KKKKKKKKKKKKKK"]}};
@@ -3258,9 +3411,9 @@ const ROAD_ART = {"pal":{"K":"#18202E","k":"#3A4A63","W":"#FFFFFF","G":"#3CC47C"
   const mobCanvas = s => paint(A.mobs[s.mob].map, mobPx(s));
   const FACE = {dragon:1, wolf:-1};   // 옆을 보는 몬스터: 1 = 오른쪽을 봄
 
-  // 길이 지나는 자리(가로 비율)와 칸 사이 간격. 일부러 불규칙하게
-  const XS = [.30, .66, .44, .20, .58, .80, .36, .64, .26, .52, .78, .42, .68, .34];
-  const GAPS = [0, 230, 210, 250, 200, 240, 220, 260, 300, 280, 230, 210, 230, 220];   // 8번(드래곤) 앞뒤를 넓게
+  // 길이 지나는 자리(가로 비율)와 칸 사이 간격. 일부러 불규칙하게. ROAD에 칸을 추가하면 둘 다 하나씩 늘려야 함
+  const XS = [.30, .66, .44, .20, .58, .80, .36, .64, .26, .52, .78, .42, .68, .34, .62];
+  const GAPS = [0, 230, 210, 250, 200, 240, 220, 260, 300, 280, 230, 210, 230, 220, 230];   // 8번(드래곤) 앞뒤를 넓게
 
   const gainText = s => [s.gain && '획득 ' + s.gain.join(', '), s.up && '강화 ' + s.up.join(', ')].filter(Boolean).join(', ');
 
